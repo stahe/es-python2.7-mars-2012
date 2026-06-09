@@ -1,0 +1,2116 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introducción a Python 2.7 a través de ejemplos">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/es-python2.7-mars-2012/las-funciones-de-red-de-python.html">
+      
+      
+        <link rel="prev" href="ejercicio-impots-con-mysql.html">
+      
+      
+        <link rel="next" href="servicios-web-en-python.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>11. Las funciones de red de Python - Introducción a Python 2.7 a través de ejemplos</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introducción a Python 2.7 a través de ejemplos";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#11-las-funciones-de-red-de-python" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introducción a Python 2.7 a través de ejemplos" class="md-header__button md-logo" aria-label="Introducción a Python 2.7 a través de ejemplos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introducción a Python 2.7 a través de ejemplos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              11. Las funciones de red de Python
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Cambiar al modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar al modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/es-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introducción a Python 2.7 a través de ejemplos" class="md-nav__button md-logo" aria-label="Introducción a Python 2.7 a través de ejemplos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introducción a Python 2.7 a través de ejemplos
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/es-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bienvenidos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="prologo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Prólogo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="instalacion-de-un-interprete-de-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Instalación de un intérprete de Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conceptos-basicos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Conceptos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-practico---impots.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Ejercicio práctico – [IMPOTS]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="las-clases-y-los-objetos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Las clases y los objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="las-excepciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Las excepciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="arquitectura-por-capas-y-programacion-por-interfaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Arquitectura por capas y programación por interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-practico-impots-con-una-arquitec-e-en-capas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Ejercicio práctico: [IMPOTS] con una arquitec e en capas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uso-de-sgbd-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Uso de SGBD MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-impots-con-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Ejercicio [IMPOTS] con MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Las funciones de red de Python
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="las-funciones-de-red-de-python.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Las funciones de red de Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#111-obtener-el-nombre-o-la-direccion-ip-de-un-equipo-de-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1. Obtener el nombre o la dirección IP de un equipo de Internet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#112-un-cliente-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2. Un cliente web
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#113-un-cliente-smtp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3. Un cliente SMTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#114-un-segundo-cliente-smtp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4. Un segundo cliente SMTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#115-clienteservidor-de-eco" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5. Cliente/servidor de eco
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#116-servidor-tcp-generico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.6. Servidor Tcp genérico
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="servicios-web-en-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Servicios web en Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-impots-con-un-servicio-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Ejercicio [IMPOTS] con un servicio WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="procesamiento-de-documentos-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Procesamiento de documentos XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-impots-con-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Ejercicio [IMPOTS] con XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading383162423505" name="refheading383162423505" class="odt-bookmark-anchor"></span></p>
+<h1 id="11-las-funciones-de-red-de-python">11. <span style="color: #365f91">Las funciones de red de Python</span></h1>
+<p>Ahora abordamos las funciones de red de Python que nos permiten programar TCP / IP (Protocolo de control de transferencia / Protocolo de Internet).</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C5000001719CAFE7BC.png" width="138" height="258" style="display:inline-block; margin:4px;width:3.649cm;height:6.83cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C5000001719CAFE7BC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p><span id="refheading383182423505" name="refheading383182423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="111-obtener-el-nombre-o-la-direccion-ip-de-un-equipo-de-internet">11.1. <span style="color: #4f81bd">Obtener el nombre o la dirección IP de un equipo de Internet</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Programa (inet_01)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> sys<span style="color:#008080">,</span> socket</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> getIPandName<span style="color:#008080">(</span>nomMachine<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    #nomMachine: nombre del equipo cuya dirección se desea obtener IP</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # nomMachine--&gt;dirección IP</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ip<span style="color:#008080">=</span>socket<span style="color:#0000ff">.</span>gethostbyname<span style="color:#008080">(</span>nomMachine<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;ip[%s]=%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>nomMachine<span style="color:#008080">,</span>ip<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> socket<span style="color:#0000ff">.</span>error<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;ip[%s]=%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>nomMachine<span style="color:#008080">,</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # dirección IP --&gt; nomMachine</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        name<span style="color:#008080">=</span>socket<span style="color:#0000ff">.</span>gethostbyaddr<span style="color:#008080">(</span>ip<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;name[%s]=%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>ip<span style="color:#008080">,</span>name<span style="color:#008080">[</span>0<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> socket<span style="color:#0000ff">.</span>error<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;name[%s]=%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>ip<span style="color:#008080">,</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ---------------------------------------- mano</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># constantes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOTES<span style="color:#008080">=[</span><span style="color:#a31515">&quot;istia.univ-angers.fr&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;www.univ-angers.fr&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;www.ibm.com&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;localhost&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;xx&quot;</span><span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># direcciones IP de las máquinas de HOTES</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">for</span> i <span style="color:#0000ff">in</span> range<span style="color:#008080">(</span>len<span style="color:#008080">(</span>HOTES<span style="color:#008080">)):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    getIPandName<span style="color:#008080">(</span>HOTES<span style="color:#008080">[</span>i<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p>Notas:</p>
+<ul>
+  <li>línea 1: las funciones de red de Python están encapsuladas en el módulo <i>socket</i>.
+  </li>
+</ul>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Resultados</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span>
+<span class="normal"><a href="#__codelineno-0-7">7</a></span>
+<span class="normal"><a href="#__codelineno-0-8">8</a></span>
+<span class="normal"><a href="#__codelineno-0-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>ip[istia.univ-angers.fr]=193.49.146.171
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>name[193.49.146.171]=istia.istia.univ-angers.fr
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>ip[www.univ-angers.fr]=193.49.144.40
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>name[193.49.144.40]=ametys-fo.univ-angers.fr
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>ip[www.ibm.com]=129.42.58.216
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>name[129.42.58.216]=[Errno 11004] host not found
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>ip[localhost]=127.0.0.1
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>name[127.0.0.1]=Gportpers3.ad.univ-angers.fr
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>ip[xx]=[Errno 11004] getaddrinfo failed
+</code></pre></div></td></tr></table></div>
+<p><span id="refheading383202423505" name="refheading383202423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="112-un-cliente-web">11.2. <span style="color: #4f81bd">Un cliente web</span></h2>
+<p>Un script que permite obtener el contenido del párrafo «index» de un sitio web.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Programa (inet_02)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> sys<span style="color:#008080">,</span>socket</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">#-----------------------------------------------------------------------</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> getIndex<span style="color:#008080">(</span>site<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # lee el sitio URL y lo almacena en el archivo site.html</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # al principio sin errores</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreur<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # creación del archivo site.html</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        html<span style="color:#008080">=</span>open<span style="color:#008080">(</span><span style="color:#a31515">&quot;%s.html&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>site<span style="color:#008080">),</span><span style="color:#a31515">&quot;w&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> IOError<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">pass</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # ¿error?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Erreur (%s) lors de la création du fichier %s.html&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>erreur<span style="color:#008080">,</span>site<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # apertura de una conexión en el puerto 80 del sitio</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#008080">=</span>socket<span style="color:#0000ff">.</span>create_connection<span style="color:#008080">((</span>site<span style="color:#008080">,</span>80<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> socket<span style="color:#0000ff">.</span>error<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">pass</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # retorno si hay error</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Echec de la connexion au site (%s,80) : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>site<span style="color:#008080">,</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # la conexión representa un flujo de comunicación bidireccional</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # entre el cliente (este programa) y el servidor web contactado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # este canal se utiliza para el intercambio de comandos e información</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # el protocolo de diálogo es HTTP</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # el cliente envía el comando get para solicitar el URL /</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # sintaxis get URL HTTP/1.0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # los encabezados (headers) del protocolo HTTP deben terminar con una línea en blanco</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    connexion<span style="color:#0000ff">.</span>send<span style="color:#008080">(</span><span style="color:#a31515">&quot;GET / HTTP/1.0\n\n&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # el servidor responderá ahora en el canal de conexión. Enviará todos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # sus datos y luego cerrará el canal. El cliente lee todo lo que llega por la conexión</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # hasta que se cierre el canal</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ligne<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>recv<span style="color:#008080">(</span>1000<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">while</span><span style="color:#008080">(</span>ligne<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        html<span style="color:#0000ff">.</span>write<span style="color:#008080">(</span>ligne<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ligne<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>recv<span style="color:#008080">(</span>1000<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # el cliente cierra la conexión a su vez</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # cierre del archivo html</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    html<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # retorno</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Transfert reussi du paragraphe index du site %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>site<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># --------------------------------------------- main    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># obtener el texto HTML de URL</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># lista de sitios web</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">SITES<span style="color:#008080">=(</span><span style="color:#a31515">&quot;istia.univ-angers.fr&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;www.univ-angers.fr&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;www.ibm.com&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;xx&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># lectura de las páginas de índice de los sitios de la tabla SITES</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">for</span> i <span style="color:#0000ff">in</span> range<span style="color:#008080">(</span>len<span style="color:#008080">(</span>SITES<span style="color:#008080">)):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      # lectura de la página de índice del sitio SITES[i]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      resultat<span style="color:#008080">=</span>getIndex<span style="color:#008080">(</span>SITES<span style="color:#008080">[</span>i<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      # visualización del resultado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">print</span> resultat</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p>Notas:</p>
+<ul>
+  <li>línea 57: la lista de Url de los sitios web de los que se desea la página de índice. Esta se almacena en el archivo de texto [nomsite.html];
+  </li>
+  <li>línea 62: la función <i>getIndex </i>realiza la tarea;
+  </li>
+  <li>línea 4: la función <i>getIndex;</i>
+  </li>
+  <li>línea 20: el método <i>create_connection((site,port)) </i>permite crear una conexión con un servicio TCP / IP que opera en el puerto <i>port </i>de la máquina <i>site;</i>
+  </li>
+  <li>línea 35: el método <i>send </i>permite enviar datos a través de una conexión TCP / IP. En este caso, lo que se envía es texto. Este texto sigue el protocolo HTTP (HyperText Transfer Protocol);
+  </li>
+  <li>línea 40: el método <i>recv </i>permite recibir datos a través de una conexión TCP / IP. Aquí, la respuesta del servidor web se lee en bloques de 1000 caracteres y se guarda en el archivo de texto [nomsite.html].
+  </li>
+</ul>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Resultados</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Transfert reussi du paragraphe index du site istia.univ-angers.fr
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Transfert reussi du paragraphe index du site www.univ-angers.fr
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Transfert reussi du paragraphe index du site www.ibm.com
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Echec de la connexion au site (xx,80) : [Errno 11001] getaddrinfo failed
+</code></pre></div>
+<p>El archivo recibido para el sitio [www.ibm.com]:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span>
+<span class="normal"><a href="#__codelineno-2-17">17</a></span>
+<span class="normal"><a href="#__codelineno-2-18">18</a></span>
+<span class="normal"><a href="#__codelineno-2-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>HTTP/1.1 302 Found
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Date: Wed, 08 Jun 2011 15:43:56 GMT
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>Server: IBM_HTTP_Server
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>Content-Type: text/html
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>Expires: Fri, 01 Jan 1990 00:00:00 GMT
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>Pragma: no-cache
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>Cache-Control: no-cache, must-revalidate
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>Location: http://www.ibm.com/us/en/
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a>Content-Length: 209
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a>Kp-eeAlive: timeout=10, max=14
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a>Connection: Keep-Alive
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a><span class="cp">&lt;!DOCTYPE HTML PUBLIC &quot;-//IETF//DTD HTML 2.0//EN&quot;&gt;</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a><span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>302 Found<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Found<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>The document has moved <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;http://www.ibm.com/us/en/&quot;</span><span class="p">&gt;</span>here<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19"></a><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>las líneas 1-11 son los encabezados HTTP de la respuesta del servidor;
+  </li>
+  <li>línea 1: el servidor solicita al cliente que se redirija a la URL indicada en la línea 8;
+  </li>
+  <li>línea 2: fecha y hora de la respuesta;
+  </li>
+  <li>línea 3: identidad del servidor web;
+  </li>
+  <li>línea 4: contenido enviado por el servidor. En este caso, una página HTML que comienza en la línea 13;
+  </li>
+  <li>línea 12: la línea vacía que termina los encabezados HTTP;
+  </li>
+  <li>líneas 13-19: la página HTML enviada por el servidor web.
+  </li>
+</ul>
+
+<p><span id="refheading383222423505" name="refheading383222423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="113-un-cliente-smtp">11.3. <span style="color: #4f81bd">Un cliente SMTP</span></h2>
+<p>Entre los protocolos TCP / IP, SMTP (SendMail Transfer Protocol) es el protocolo de comunicación del servicio de envío de mensajes.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Programa (inet_03)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> sys<span style="color:#008080">,</span>socket</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#-----------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> getInfos<span style="color:#008080">(</span>fichier<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # devuelve la información (smtp, remitente, destinatario, mensaje) extraída del archivo de texto [fichier]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # línea 1: smtp, remitente, destinatario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # líneas siguientes: el texto del mensaje</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # apertura de [fichier]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreur<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        infos<span style="color:#008080">=</span>open<span style="color:#008080">(</span>fichier<span style="color:#008080">,</span><span style="color:#a31515">&quot;r&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> IOError<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;Le fichier %s n&#x27;a pu etre ouvert en lecture : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>fichier<span style="color:#008080">,</span> erreur<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # lectura de la primera línea</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ligne<span style="color:#008080">=</span>infos<span style="color:#0000ff">.</span>readline<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # eliminación del carácter de fin de línea</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ligne<span style="color:#008080">=</span>cutNewLineChar<span style="color:#008080">(</span>ligne<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # recuperación de los campos smtp, remitente, destinatario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    champs<span style="color:#008080">=</span>ligne<span style="color:#0000ff">.</span>split<span style="color:#008080">(</span><span style="color:#a31515">&quot;,&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # ¿Tenemos el número correcto de campos?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> len<span style="color:#008080">(</span>champs<span style="color:#008080">)!=</span>3 <span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;La ligne 1 du fichier %s (serveur smtp, expediteur, destinataire) a un nombre de champs incorrect&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>fichier<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # «procesamiento» de la información recuperada</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se eliminan de cada uno de los 3 campos los «espacios en blanco» que preceden o siguen a la información útil</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">for</span> i <span style="color:#0000ff">in</span> range<span style="color:#008080">(</span>3<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        champs<span style="color:#008080">[</span>i<span style="color:#008080">]=</span>champs<span style="color:#008080">[</span>i<span style="color:#008080">]</span><span style="color:#0000ff">.</span>strip<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # recuperación de los campos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">)=</span>champs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    message<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # lectura del resto del mensaje</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ligne<span style="color:#008080">=</span>infos<span style="color:#0000ff">.</span>readline<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">while</span> ligne<span style="color:#008080">!=</span><span style="color:#a31515">&#x27;&#x27;</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        message<span style="color:#008080">+=</span>ligne</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ligne<span style="color:#008080">=</span>infos<span style="color:#0000ff">.</span>readline<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    infos<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # retorno</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;&quot;</span><span style="color:#008080">,</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">,</span>message<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#-----------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> sendmail<span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">,</span>message<span style="color:#008080">,</span>verbose<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # envía el mensaje al servidor SMTP smtpserver en nombre del remitente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # para el destinatario. Si verbose=True, realiza un seguimiento de los intercambios entre el cliente y el servidor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se recupera el nombre del cliente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        client<span style="color:#008080">=</span>socket<span style="color:#0000ff">.</span>gethostbyaddr<span style="color:#008080">(</span>socket<span style="color:#0000ff">.</span>gethostbyname<span style="color:#008080">(</span><span style="color:#a31515">&quot;localhost&quot;</span><span style="color:#008080">))[</span>0<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> socket<span style="color:#0000ff">.</span>error<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Erreur IP / Nom du client : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # apertura de una conexión en el puerto 25 de smtpServer</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#008080">=</span>socket<span style="color:#0000ff">.</span>create_connection<span style="color:#008080">((</span>smtpServer<span style="color:#008080">,</span>25<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> socket<span style="color:#0000ff">.</span>error<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Echec de la connexion au site (%s,25) : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # la conexión representa un flujo de comunicación bidireccional</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # entre el cliente (este programa) y el servidor SMTP contactado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # este canal se utiliza para el intercambio de comandos e información</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # tras la conexión, el servidor envía un mensaje de bienvenida que se lee</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreur<span style="color:#008080">=</span>sendCommand<span style="color:#008080">(</span>connexion<span style="color:#008080">,</span><span style="color:#a31515">&quot;&quot;</span><span style="color:#008080">,</span>verbose<span style="color:#008080">,</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span><span style="color:#008080">(</span>erreur<span style="color:#008080">)</span> <span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> erreur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # comando ehlo:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreur<span style="color:#008080">=</span>sendCommand<span style="color:#008080">(</span>connexion<span style="color:#008080">,</span><span style="color:#a31515">&quot;EHLO %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>client<span style="color:#008080">),</span>verbose<span style="color:#008080">,</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> erreur <span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> erreur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # comando mail from:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreur<span style="color:#008080">=</span>sendCommand<span style="color:#008080">(</span>connexion<span style="color:#008080">,</span><span style="color:#a31515">&quot;MAIL FROM: &lt;%s&gt;&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>expediteur<span style="color:#008080">),</span>verbose<span style="color:#008080">,</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> erreur <span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> erreur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # comando rcpt to:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreur<span style="color:#008080">=</span>sendCommand<span style="color:#008080">(</span>connexion<span style="color:#008080">,</span><span style="color:#a31515">&quot;RCPT TO: &lt;%s&gt;&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>destinataire<span style="color:#008080">),</span>verbose<span style="color:#008080">,</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> erreur <span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> erreur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # comando data</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreur<span style="color:#008080">=</span>sendCommand<span style="color:#008080">(</span>connexion<span style="color:#008080">,</span><span style="color:#a31515">&quot;DATA&quot;</span><span style="color:#008080">,</span>verbose<span style="color:#008080">,</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> erreur <span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> erreur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # preparación del mensaje para enviar</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # debe contener las líneas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # De: remitente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Para: destinatario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # línea en blanco</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Mensaje</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># .</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    data<span style="color:#008080">=</span><span style="color:#a31515">&quot;From: %s\r\nTo: %s\r\n%s\r\n.\r\n&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">,</span>message<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # envío del mensaje</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreur<span style="color:#008080">=</span>sendCommand<span style="color:#008080">(</span>connexion<span style="color:#008080">,</span>data<span style="color:#008080">,</span>verbose<span style="color:#008080">,</span>0<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> erreur <span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> erreur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # comando salir</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreur<span style="color:#008080">=</span>sendCommand<span style="color:#008080">(</span>connexion<span style="color:#008080">,</span><span style="color:#a31515">&quot;QUIT&quot;</span><span style="color:#008080">,</span>verbose<span style="color:#008080">,</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> erreur <span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> erreur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Message envoye&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> sendCommand<span style="color:#008080">(</span>connexion<span style="color:#008080">,</span>commande<span style="color:#008080">,</span>verbose<span style="color:#008080">,</span>withRCLF<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # envía comando al canal de conexión</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # modo detallado si verbose=1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # si withRCLF=1, añade la secuencia RCLF al comando</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # datos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    RCLF<span style="color:#008080">=</span><span style="color:#a31515">&quot;\r\n&quot;</span> <span style="color:#0000ff">if</span> withRCLF <span style="color:#0000ff">else</span> <span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # envío de comando si el comando no está vacío</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> commande<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>send<span style="color:#008080">(</span><span style="color:#a31515">&quot;%s%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>commande<span style="color:#008080">,</span>RCLF<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # posible eco</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> verbose<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            affiche<span style="color:#008080">(</span>commande<span style="color:#008080">,</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # lectura de respuesta de menos de 1000 caracteres</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        reponse<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>recv<span style="color:#008080">(</span>1000<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # eco eventual</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> verbose<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            affiche<span style="color:#008080">(</span>reponse<span style="color:#008080">,</span>2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # recuperación del código de error</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        codeErreur<span style="color:#008080">=</span>reponse<span style="color:#008080">[</span>0<span style="color:#008080">:</span>3<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # ¿error devuelto por el servidor?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> int<span style="color:#008080">(</span>codeErreur<span style="color:#008080">)</span> <span style="color:#008080">&gt;=</span>500<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> reponse<span style="color:#008080">[</span>4<span style="color:#008080">:]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # respuesta sin error</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> affiche<span style="color:#008080">(</span>echange<span style="color:#008080">,</span>sens<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # ¿Muestra el intercambio en pantalla?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # si sens=1 muestra --&gt;intercambio</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # si sentido=2 muestra &lt;-- intercambio sin los 2 últimos caracteres RCLF</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> sens<span style="color:#008080">==</span>1<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;--&gt; [%s]&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>echange<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">elif</span> sens<span style="color:#008080">==</span>2<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        l<span style="color:#008080">=</span>len<span style="color:#008080">(</span>echange<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;&lt;-- [%s]&quot;</span> <span style="color:#008080">%</span> echange<span style="color:#008080">[</span>0<span style="color:#008080">:</span>l<span style="color:#008080">-</span>2<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> cutNewLineChar<span style="color:#008080">(</span>ligne<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se elimina el marcador de fin de línea de [ligne] si existe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    l<span style="color:#008080">=</span>len<span style="color:#008080">(</span>ligne<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">while</span><span style="color:#008080">(</span>ligne<span style="color:#008080">[</span>l<span style="color:#008080">-</span>1<span style="color:#008080">]==</span><span style="color:#a31515">&quot;\n&quot;</span> <span style="color:#0000ff">or</span> ligne<span style="color:#008080">[</span>l<span style="color:#008080">-</span>1<span style="color:#008080">]==</span><span style="color:#a31515">&quot;\r&quot;</span><span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        l<span style="color:#008080">-=</span>1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span><span style="color:#008080">(</span>ligne<span style="color:#008080">[</span>0<span style="color:#008080">:</span>l<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># mano ----------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># cliente SMTP (Protocolo de transferencia SendMail) que permite enviar un mensaje</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># la información se toma de un archivo INFOS que contiene las siguientes líneas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># línea 1: smtp, remitente, destinatario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># líneas siguientes: el texto del mensaje</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># remitente: correo electrónico del remitente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># destinatario: correo electrónico del destinatario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># smtp: nombre del servidor smtp que se va a utilizar</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># protocolo de comunicación SMTP cliente-servidor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente se conecta al puerto 25 del servidor SMTP</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor le envía un mensaje de bienvenida</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía el comando EHLO: nombre de su máquina</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía el comando mail from: &lt;remitente&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía el comando rcpt to: &lt;destinatario&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía el comando data</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía todas las líneas de su mensaje y termina con una línea que contiene un solo carácter .</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía el comando quit</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># las respuestas del servidor tienen el formato xxx texto, donde xxx es un número de 3 dígitos. Cualquier número xxx &gt;=500</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># indica un error. La respuesta puede contener varias líneas que comienzan todas por xxx-, excepto la última</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># del formato xxx(espacio)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># las líneas de texto intercambiadas deben terminar con los caracteres RC(#13) y LF(#10)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># # los parámetros del envío del correo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">MAIL<span style="color:#008080">=</span><span style="color:#a31515">&quot;mail2.txt&quot;</span> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># se recuperan los parámetros del correo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">res<span style="color:#008080">=</span>getInfos<span style="color:#008080">(</span>MAIL<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ¿error?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">if</span> res<span style="color:#008080">[</span>0<span style="color:#008080">]:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># envío de correo en modo detallado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">,</span>message<span style="color:#008080">)=</span>res<span style="color:#008080">[</span>1<span style="color:#008080">:]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Envoi du message [%s,%s,%s]&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">resultat<span style="color:#008080">=</span>sendmail<span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">,</span>message<span style="color:#008080">,</span>True<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Resultat de l&#x27;envoi : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>resultat<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p><strong>Notas</strong>:</p>
+<ul>
+  <li>en un equipo Windows que tenga un antivirus, este podría impedir que el script de Python se conecte al puerto 25 de un servidor SMTP. En ese caso, hay que desactivar el antivirus. Para McAfee, por ejemplo, se puede proceder de la siguiente manera:
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000062F00000192B859489A.png" width="680" height="173" style="display:inline-block; margin:4px;width:17.997cm;height:4.568cm;" class="odt-zoomable" data-zoom-src="images/100000000000062F00000192B859489A.png" /></td></tr></table>
+
+<ul>
+  <li>en [1], se activa la consola VirusScan
+  </li>
+  <li>en [2], se detiene el servicio [Protection lors de l&#x27;accès]
+  </li>
+  <li>en [3], está detenido
+  </li>
+</ul>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Resultados</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>El archivo <em>infos.txt</em>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>smtp.univ-angers.fr, serge.tahe@univ-angers.fr , serge.tahe@univ-angers.fr
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Subject: test
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ligne1
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>ligne2
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>ligne3
+</code></pre></div>
+<p>Resultados en pantalla:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span>
+<span class="normal"><a href="#__codelineno-4-13">13</a></span>
+<span class="normal"><a href="#__codelineno-4-14">14</a></span>
+<span class="normal"><a href="#__codelineno-4-15">15</a></span>
+<span class="normal"><a href="#__codelineno-4-16">16</a></span>
+<span class="normal"><a href="#__codelineno-4-17">17</a></span>
+<span class="normal"><a href="#__codelineno-4-18">18</a></span>
+<span class="normal"><a href="#__codelineno-4-19">19</a></span>
+<span class="normal"><a href="#__codelineno-4-20">20</a></span>
+<span class="normal"><a href="#__codelineno-4-21">21</a></span>
+<span class="normal"><a href="#__codelineno-4-22">22</a></span>
+<span class="normal"><a href="#__codelineno-4-23">23</a></span>
+<span class="normal"><a href="#__codelineno-4-24">24</a></span>
+<span class="normal"><a href="#__codelineno-4-25">25</a></span>
+<span class="normal"><a href="#__codelineno-4-26">26</a></span>
+<span class="normal"><a href="#__codelineno-4-27">27</a></span>
+<span class="normal"><a href="#__codelineno-4-28">28</a></span>
+<span class="normal"><a href="#__codelineno-4-29">29</a></span>
+<span class="normal"><a href="#__codelineno-4-30">30</a></span>
+<span class="normal"><a href="#__codelineno-4-31">31</a></span>
+<span class="normal"><a href="#__codelineno-4-32">32</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>Envoi du message [smtp.univ-angers.fr,serge.tahe@univ-angers.fr,serge.tahe@univ-angers.fr]
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>--&gt; [EHLO Gportpers3.ad.univ-angers.fr]
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>&lt;-- [220 smtp.univ-angers.fr ESMTP Postfix
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a>250-smtp.univ-angers.fr
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>250-PIPELINING
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a>250-SIZE 20480000
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a>250-VRFY
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a>250-ETRN
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>250-ENHANCEDSTATUSCODES
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a>250-8BITMIME
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a>250 DSN]
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a>--&gt; [MAIL FROM: &lt;serge.tahe@univ-angers.fr&gt;]
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a>&lt;-- [250 2.1.0 Ok]
+<a id="__codelineno-4-14" name="__codelineno-4-14"></a>--&gt; [RCPT TO: &lt;serge.tahe@univ-angers.fr&gt;]
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a>&lt;-- [250 2.1.5 Ok]
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a>--&gt; [DATA]
+<a id="__codelineno-4-17" name="__codelineno-4-17"></a>&lt;-- [354 End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;]
+<a id="__codelineno-4-18" name="__codelineno-4-18"></a>--&gt; [De: serge.tahe@univ-angers.fr
+<a id="__codelineno-4-19" name="__codelineno-4-19"></a>To: serge.tahe@univ-angers.fr
+<a id="__codelineno-4-20" name="__codelineno-4-20"></a>Subject: test
+<a id="__codelineno-4-21" name="__codelineno-4-21"></a>
+<a id="__codelineno-4-22" name="__codelineno-4-22"></a>ligne1
+<a id="__codelineno-4-23" name="__codelineno-4-23"></a>ligne2
+<a id="__codelineno-4-24" name="__codelineno-4-24"></a>
+<a id="__codelineno-4-25" name="__codelineno-4-25"></a>ligne3
+<a id="__codelineno-4-26" name="__codelineno-4-26"></a>
+<a id="__codelineno-4-27" name="__codelineno-4-27"></a>.
+<a id="__codelineno-4-28" name="__codelineno-4-28"></a>]
+<a id="__codelineno-4-29" name="__codelineno-4-29"></a>&lt;-- [250 2.0.0 Ok: queued as 63412114203]
+<a id="__codelineno-4-30" name="__codelineno-4-30"></a>--&gt; [QUIT]
+<a id="__codelineno-4-31" name="__codelineno-4-31"></a>&lt;-- [221 2.0.0 Bye]
+<a id="__codelineno-4-32" name="__codelineno-4-32"></a>Resultat de l&#39;envoi : Message envoye
+</code></pre></div></td></tr></table></div>
+<p>El mensaje leído por el cliente de correo Thunderbird:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000090000000B3B1AE64AE.png" width="101" height="125" style="display:inline-block; margin:4px;width:2.671cm;height:3.311cm;" class="odt-zoomable" data-zoom-src="images/1000000000000090000000B3B1AE64AE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p><span id="refheading383242423505" name="refheading383242423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="114-un-segundo-cliente-smtp">11.4. <span style="color: #4f81bd">Un segundo cliente SMTP</span></h2>
+<p>Este segundo script hace lo mismo que el anterior, pero utilizando las funciones del módulo [smtplib].</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Programa (inet_04)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> sys<span style="color:#008080">,</span>socket<span style="color:#008080">,</span> smtplib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#-----------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> getInfos<span style="color:#008080">(</span>fichier<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # devuelve la información (smtp, remitente, destinatario, mensaje) extraída del archivo de texto [fichier]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # línea 1: smtp, remitente, destinatario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # líneas siguientes: el texto del mensaje</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # apertura de [fichier]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreur<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        infos<span style="color:#008080">=</span>open<span style="color:#008080">(</span>fichier<span style="color:#008080">,</span><span style="color:#a31515">&quot;r&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> IOError<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;Le fichier %s n&#x27;a pu etre ouvert en lecture : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>fichier<span style="color:#008080">,</span> erreur<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # lectura de la primera línea</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ligne<span style="color:#008080">=</span>infos<span style="color:#0000ff">.</span>readline<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # eliminación del carácter de fin de línea</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ligne<span style="color:#008080">=</span>cutNewLineChar<span style="color:#008080">(</span>ligne<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # recuperación de los campos smtp, remitente, destinatario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    champs<span style="color:#008080">=</span>ligne<span style="color:#0000ff">.</span>split<span style="color:#008080">(</span><span style="color:#a31515">&quot;,&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # ¿Tenemos el número correcto de campos?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> len<span style="color:#008080">(</span>champs<span style="color:#008080">)!=</span>3 <span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;La ligne 1 du fichier %s (serveur smtp, expediteur, destinataire) a un nombre de champs incorrect&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>fichier<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # «procesamiento» de la información recuperada: se eliminan los «espacios» que la preceden o la siguen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">for</span> i <span style="color:#0000ff">in</span> range<span style="color:#008080">(</span>3<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        champs<span style="color:#008080">[</span>i<span style="color:#008080">]=</span>champs<span style="color:#008080">[</span>i<span style="color:#008080">]</span><span style="color:#0000ff">.</span>strip<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # recuperación de los campos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">)=</span>champs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # lectura del mensaje que se va a enviar</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    message<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ligne<span style="color:#008080">=</span>infos<span style="color:#0000ff">.</span>readline<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">while</span> ligne<span style="color:#008080">!=</span><span style="color:#a31515">&#x27;&#x27;</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        message<span style="color:#008080">+=</span>ligne</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ligne<span style="color:#008080">=</span>infos<span style="color:#0000ff">.</span>readline<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    infos<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # retorno</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;&quot;</span><span style="color:#008080">,</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">,</span>message<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#-----------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> sendmail<span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">,</span>message<span style="color:#008080">,</span>verbose<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # envía el mensaje al servidor SMTP smtpserver en nombre del remitente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # para el destinatario. Si verbose=True, realiza un seguimiento de los intercambios entre el cliente y el servidor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se utiliza la biblioteca smtplib </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        server <span style="color:#008080">=</span> smtplib<span style="color:#0000ff">.</span>SMTP<span style="color:#008080">(</span>smtpServer<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> verbose<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            server<span style="color:#0000ff">.</span>set_debuglevel<span style="color:#008080">(</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            server<span style="color:#0000ff">.</span>sendmail<span style="color:#008080">(</span>expediteur<span style="color:#008080">,</span> destinataire<span style="color:#008080">,</span> message<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            server<span style="color:#0000ff">.</span>quit<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> Exception<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Erreur envoi du message : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Message envoye&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> cutNewLineChar<span style="color:#008080">(</span>ligne<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se elimina el marcador de fin de línea de [ligne] si existe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    l<span style="color:#008080">=</span>len<span style="color:#008080">(</span>ligne<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">while</span><span style="color:#008080">(</span>ligne<span style="color:#008080">[</span>l<span style="color:#008080">-</span>1<span style="color:#008080">]==</span><span style="color:#a31515">&quot;\n&quot;</span> <span style="color:#0000ff">or</span> ligne<span style="color:#008080">[</span>l<span style="color:#008080">-</span>1<span style="color:#008080">]==</span><span style="color:#a31515">&quot;\r&quot;</span><span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        l<span style="color:#008080">-=</span>1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span><span style="color:#008080">(</span>ligne<span style="color:#008080">[</span>0<span style="color:#008080">:</span>l<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># main ----------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># cliente SMTP (protocolo de transferencia SendMail) que permite enviar un mensaje</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># la información se toma de un archivo INFOS que contiene las siguientes líneas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># línea 1: smtp, remitente, destinatario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># líneas siguientes: el texto del mensaje</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># remitente: correo electrónico del remitente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># destinatario: correo electrónico del destinatario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># smtp: nombre del servidor smtp que se va a utilizar</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># protocolo de comunicación SMTP cliente-servidor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente se conecta al puerto 25 del servidor SMTP</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor le envía un mensaje de bienvenida</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía el comando EHLO: nombre de su máquina</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía el comando mail from: &lt;remitente&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía el comando rcpt to: &lt;destinatario&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía el comando data</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía todas las líneas de su mensaje y termina con una línea que contiene un solo carácter .</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># -&gt; el cliente envía el comando quit</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># &lt;- el servidor responde OK o no</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># las respuestas del servidor tienen el formato xxx texto, donde xxx es un número de 3 dígitos. Cualquier número xxx &gt;=500</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># indica un error. La respuesta puede contener varias líneas que comienzan todas por xxx-, excepto la última</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># del formato xxx(espacio)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># las líneas de texto intercambiadas deben terminar con los caracteres RC(#13) y LF(#10)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># # los parámetros del envío del correo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">MAIL<span style="color:#008080">=</span><span style="color:#a31515">&quot;mail2.txt&quot;</span> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># se recuperan los parámetros del correo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">res<span style="color:#008080">=</span>getInfos<span style="color:#008080">(</span>MAIL<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ¿error?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">if</span> res<span style="color:#008080">[</span>0<span style="color:#008080">]:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># envío del correo en modo detallado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">,</span>message<span style="color:#008080">)=</span>res<span style="color:#008080">[</span>1<span style="color:#008080">:]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Envoi du message [%s,%s,%s]&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">resultat<span style="color:#008080">=</span>sendmail<span style="color:#008080">(</span>smtpServer<span style="color:#008080">,</span>expediteur<span style="color:#008080">,</span>destinataire<span style="color:#008080">,</span>message<span style="color:#008080">,</span>True<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Resultat de l&#x27;envoi : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>resultat<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p>Notas:</p>
+<ul>
+  <li>este script es idéntico al anterior, salvo por la función <i>sendmail</i>. Esta función utiliza ahora las funcionalidades del módulo [smtplib] (línea 3).
+  </li>
+</ul>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Resultados</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>El archivo <em>mail2.txt</em>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>smtp.univ-angers.fr, serge.tahe@univ-angers.fr , serge.tahe@univ-angers.fr
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>From: serge.tahe@univ-angers.fr
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>To: serge.tahe@univ-angers.fr
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Subject: test
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>ligne1
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>ligne2
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>ligne3
+</code></pre></div>
+<p>Resultados en pantalla:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span>
+<span class="normal"><a href="#__codelineno-6-17">17</a></span>
+<span class="normal"><a href="#__codelineno-6-18">18</a></span>
+<span class="normal"><a href="#__codelineno-6-19">19</a></span>
+<span class="normal"><a href="#__codelineno-6-20">20</a></span>
+<span class="normal"><a href="#__codelineno-6-21">21</a></span>
+<span class="normal"><a href="#__codelineno-6-22">22</a></span>
+<span class="normal"><a href="#__codelineno-6-23">23</a></span>
+<span class="normal"><a href="#__codelineno-6-24">24</a></span>
+<span class="normal"><a href="#__codelineno-6-25">25</a></span>
+<span class="normal"><a href="#__codelineno-6-26">26</a></span>
+<span class="normal"><a href="#__codelineno-6-27">27</a></span>
+<span class="normal"><a href="#__codelineno-6-28">28</a></span>
+<span class="normal"><a href="#__codelineno-6-29">29</a></span>
+<span class="normal"><a href="#__codelineno-6-30">30</a></span>
+<span class="normal"><a href="#__codelineno-6-31">31</a></span>
+<span class="normal"><a href="#__codelineno-6-32">32</a></span>
+<span class="normal"><a href="#__codelineno-6-33">33</a></span>
+<span class="normal"><a href="#__codelineno-6-34">34</a></span>
+<span class="normal"><a href="#__codelineno-6-35">35</a></span>
+<span class="normal"><a href="#__codelineno-6-36">36</a></span>
+<span class="normal"><a href="#__codelineno-6-37">37</a></span>
+<span class="normal"><a href="#__codelineno-6-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>Envoi du message [smtp.univ-angers.fr,serge.tahe@univ-angers.fr,serge.tahe@univ-
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>angers.fr]
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>send: &#39;ehlo Gportpers3.ad.univ-angers.fr\r\n&#39;
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>reply: &#39;250-smtp.univ-angers.fr\r\n&#39;
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>reply: &#39;250-PIPELINING\r\n&#39;
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>reply: &#39;250-SIZE 20480000\r\n&#39;
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>reply: &#39;250-VRFY\r\n&#39;
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a>reply: &#39;250-ETRN\r\n&#39;
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>reply: &#39;250-ENHANCEDSTATUSCODES\r\n&#39;
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a>reply: &#39;250-8BITMIME\r\n&#39;
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a>reply: &#39;250 DSN\r\n&#39;
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a>reply: retcode (250); Msg: smtp.univ-angers.fr
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a>PIPELINING
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a>SIZE 20480000
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a>VRFY
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a>ETRN
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a>ENHANCEDSTATUSCODES
+<a id="__codelineno-6-18" name="__codelineno-6-18"></a>8BITMIME
+<a id="__codelineno-6-19" name="__codelineno-6-19"></a>DSN
+<a id="__codelineno-6-20" name="__codelineno-6-20"></a>send: &#39;mail FROM:&lt;serge.tahe@univ-angers.fr&gt; size=99\r\n&#39;
+<a id="__codelineno-6-21" name="__codelineno-6-21"></a>reply: &#39;250 2.1.0 Ok\r\n&#39;
+<a id="__codelineno-6-22" name="__codelineno-6-22"></a>reply: retcode (250); Msg: 2.1.0 Ok
+<a id="__codelineno-6-23" name="__codelineno-6-23"></a>send: &#39;rcpt TO:&lt;serge.tahe@univ-angers.fr&gt;\r\n&#39;
+<a id="__codelineno-6-24" name="__codelineno-6-24"></a>reply: &#39;250 2.1.5 Ok\r\n&#39;
+<a id="__codelineno-6-25" name="__codelineno-6-25"></a>reply: retcode (250); Msg: 2.1.5 Ok
+<a id="__codelineno-6-26" name="__codelineno-6-26"></a>send: &#39;data\r\n&#39;
+<a id="__codelineno-6-27" name="__codelineno-6-27"></a>reply: &#39;354 End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;\r\n&#39;
+<a id="__codelineno-6-28" name="__codelineno-6-28"></a>reply: retcode (354); Msg: End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;
+<a id="__codelineno-6-29" name="__codelineno-6-29"></a>data: (354, &#39;End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;&#39;)
+<a id="__codelineno-6-30" name="__codelineno-6-30"></a>send: &#39;From: serge.tahe@univ-angers.fr\r\nTo: serge.tahe@univ-angers.fr\r\nSubje
+<a id="__codelineno-6-31" name="__codelineno-6-31"></a>ct: test\r\n\r\nligne1\r\nligne2\r\n\r\nligne3\r\n.\r\n&#39;
+<a id="__codelineno-6-32" name="__codelineno-6-32"></a>reply: &#39;250 2.0.0 Ok: queued as D4977114358\r\n&#39;
+<a id="__codelineno-6-33" name="__codelineno-6-33"></a>reply: retcode (250); Msg: 2.0.0 Ok: queued as D4977114358
+<a id="__codelineno-6-34" name="__codelineno-6-34"></a>data: (250, &#39;2.0.0 Ok: queued as D4977114358&#39;)
+<a id="__codelineno-6-35" name="__codelineno-6-35"></a>send: &#39;quit\r\n&#39;
+<a id="__codelineno-6-36" name="__codelineno-6-36"></a>reply: &#39;221 2.0.0 Bye\r\n&#39;
+<a id="__codelineno-6-37" name="__codelineno-6-37"></a>reply: retcode (221); Msg: 2.0.0 Bye
+<a id="__codelineno-6-38" name="__codelineno-6-38"></a>Resultat de l&#39;envoi : Message envoye
+</code></pre></div></td></tr></table></div>
+<p><span id="refheading383262423505" name="refheading383262423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="115-clienteservidor-de-eco">11.5. <span style="color: #4f81bd">Cliente/servidor de eco</span></h2>
+<p>Se crea un servicio de eco. El servidor devuelve en mayúsculas todas las líneas de texto que le envía el cliente. El servicio puede atender a varios clients a la vez gracias al uso de subprocesos.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">El programa del servidor (inet_08)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># servidor tcp genérico en Windows</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># carga de archivos de encabezado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> re<span style="color:#008080">,</span>sys<span style="color:#008080">,</span>SocketServer<span style="color:#008080">,</span>threading</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># servidor tcp multihilo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> ThreadedTCPRequestHandler<span style="color:#008080">(</span>SocketServer<span style="color:#0000ff">.</span>StreamRequestHandler<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">def</span> handle<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # hilo actual</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    cur_thread <span style="color:#008080">=</span> threading<span style="color:#0000ff">.</span>currentThread<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # datos del cliente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    self<span style="color:#0000ff">.</span>data<span style="color:#008080">=</span><span style="color:#a31515">&quot;on&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # parada en cadena vacía</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">while</span> self<span style="color:#0000ff">.</span>data<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      # las líneas de texto del cliente se leen con el método readline</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      self<span style="color:#0000ff">.</span>data <span style="color:#008080">=</span>self<span style="color:#0000ff">.</span>rfile<span style="color:#0000ff">.</span>readline<span style="color:#008080">()</span><span style="color:#0000ff">.</span>strip<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      # seguimiento de consola</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;client %s : %s (%s)&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>client_address<span style="color:#008080">[</span>0<span style="color:#008080">],</span>self<span style="color:#0000ff">.</span>data<span style="color:#008080">,</span>cur_thread<span style="color:#0000ff">.</span>getName<span style="color:#008080">())</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      # envío de respuesta al cliente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      response <span style="color:#008080">=</span> <span style="color:#a31515">&quot;%s: %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>cur_thread<span style="color:#0000ff">.</span>getName<span style="color:#008080">(),</span> self<span style="color:#0000ff">.</span>data<span style="color:#0000ff">.</span>upper<span style="color:#008080">())</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      # self.wfile es el flujo de escritura hacia el cliente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      self<span style="color:#0000ff">.</span>wfile<span style="color:#0000ff">.</span>write<span style="color:#008080">(</span>response<span style="color:#008080">)</span>                    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> ThreadedTCPServer<span style="color:#008080">(</span>SocketServer<span style="color:#0000ff">.</span>ThreadingMixIn<span style="color:#008080">,</span> SocketServer<span style="color:#0000ff">.</span>TCPServer<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">pass</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ------------------------------------------------------ main        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># sintaxis de llamada: argv[0] puerto</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># El servidor se ha iniciado en el puerto denominado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Datos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">syntaxe<span style="color:#008080">=</span><span style="color:#a31515">&quot;syntaxe : %s port&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>sys<span style="color:#0000ff">.</span>argv<span style="color:#008080">[</span>0<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#------------------------------------- se comprueba la llamada</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># debe haber un único argumento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">nbArguments<span style="color:#008080">=</span>len<span style="color:#008080">(</span>sys<span style="color:#0000ff">.</span>argv<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">if</span> nbArguments<span style="color:#008080">!=</span>2<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> syntaxe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">(</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># el puerto debe ser numérico</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">port<span style="color:#008080">=</span>sys<span style="color:#0000ff">.</span>argv<span style="color:#008080">[</span>1<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">modele<span style="color:#008080">=</span><span style="color:#a31515">r&quot;^\s*\d+\s*$&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">if</span> <span style="color:#0000ff">not</span> re<span style="color:#0000ff">.</span>match<span style="color:#008080">(</span>modele<span style="color:#008080">,</span>port<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Le port %s n&#x27;est pas un nombre entier positif\n&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>port<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">(</span>2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># inicio del servidor: atiende a cada cliente en un hilo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">host<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">server <span style="color:#008080">=</span> ThreadedTCPServer<span style="color:#008080">((</span>host<span style="color:#008080">,</span>int<span style="color:#008080">(</span>port<span style="color:#008080">)),</span> ThreadedTCPRequestHandler<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># el servidor se inicia en un hilo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># cada cliente será atendido en un hilo adicional</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">server_thread <span style="color:#008080">=</span> threading<span style="color:#0000ff">.</span>Thread<span style="color:#008080">(</span>target<span style="color:#008080">=</span>server<span style="color:#0000ff">.</span>serve_forever<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># inicia el servidor: bucle infinito de espera de clients</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">server_thread<span style="color:#0000ff">.</span>start<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># seguimiento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Serveur d&#x27;echo a l&#x27;ecoute sur le port % s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>port<span style="color:#008080">)</span></span></span>
+</code></pre></div>
+
+<p>Notas:</p>
+<ul>
+  <li>línea 39: <i>sys.argv </i>representa los parámetros del script. Deben tener aquí la forma: <i>nom_du_script puerto</i>. Por lo tanto, debe haber dos. <i>sys.argv[0] </i>será entonces <i>nom_du_script </i>y <i>sys.argv[1] </i>será <i>el puerto</i>;
+  </li>
+  <li>línea 53: el servidor de eco es una instancia de la clase <i>ThreadedTcpServer</i>. El constructor de esta clase espera dos parámetros:
+    <ul>
+      <li>parámetro 1: una tupla de dos elementos (host, puerto) que establece la máquina y el puerto de escucha del servidor;
+      </li>
+      <li>parámetro 2: el nombre de la clase encargada de procesar las solicitudes de un cliente.
+      </li>
+    </ul>
+  </li>
+  <li>línea 57: se crea un hilo (pero aún no se inicia). Este hilo ejecuta el método [serve_forever] del servidor TCP. Este método es un bucle de escucha de conexiones de clientes. En cuanto se detecta una conexión de cliente, se creará una instancia de la clase <i> ThreadedTCPRequestHandler</i>. Su método <i>handle </i>se encarga del diálogo con el cliente;
+  </li>
+  <li>línea 59: se inicia el hilo del servicio de eco. A partir de este momento, los clients pueden conectarse al servicio;
+  </li>
+  <li>línea 27: la clase del servidor de eco. Deriva de dos clases: <i> SocketServer.ThreadingMixIn </i>y <i>SocketServer.TCPServer</i>. Esto lo convierte en un servidor TCP multihilo: el servidor se ejecuta en un hilo y cada cliente es atendido en un hilo adicional;
+  </li>
+  <li>línea 9: la clase que procesa las solicitudes de clients. Deriva de la clase <i>SocketServer.StreamRequestHandler</i>. Por lo tanto, hereda dos atributos:
+    <ul>
+      <li><i>rfile</i>: que es el flujo de lectura de los datos enviados por el cliente; puede tratarse como un archivo de texto;
+      </li>
+      <li><i>wfile</i>: que es el flujo de escritura que permite enviar datos al cliente; puede tratarse como un archivo de texto.
+      </li>
+    </ul>
+  </li>
+  <li>línea 11: el método <i>handle </i>procesa las solicitudes de clients;
+  </li>
+  <li>línea 13: el subproceso que ejecuta este método <i>handle;</i>
+  </li>
+  <li>línea 17: bucle de procesamiento de las solicitudes del cliente. El bucle finaliza cuando el cliente envía una línea vacía;
+  </li>
+  <li>línea 19: lectura de la solicitud del cliente;
+  </li>
+  <li>línea 21: <i>self.client_address[0] </i>representa la dirección IP del cliente. <i>cur_thread.getName() </i>es el nombre del hilo que ejecuta el método <i>handle;</i>
+  </li>
+  <li>línea 23: la respuesta al cliente tiene dos componentes: el nombre del hilo que atiende al cliente y el comando que este ha enviado, escrito en mayúsculas.
+  </li>
+</ul>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">El programa del cliente (inet_06)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> re<span style="color:#008080">,</span>sys<span style="color:#008080">,</span>socket</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ------------------------------------------------------ main        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># cliente tcp genérico</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># sintaxis de la llamada: argv[0] host puerto</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># el cliente se conecta al servicio de eco (host, puerto)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># el servidor devuelve las líneas escritas por el cliente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># sintaxis</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">syntaxe<span style="color:#008080">=</span><span style="color:#a31515">&quot;syntaxe : %s hote port&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>sys<span style="color:#0000ff">.</span>argv<span style="color:#008080">[</span>0<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#------------------------------------- se comprueba la llamada</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># debe haber dos argumentos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">nbArguments<span style="color:#008080">=</span>len<span style="color:#008080">(</span>sys<span style="color:#0000ff">.</span>argv<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">if</span> nbArguments<span style="color:#008080">!=</span>3<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> syntaxe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">(</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># se recuperan los argumentos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">hote<span style="color:#008080">=</span>sys<span style="color:#0000ff">.</span>argv<span style="color:#008080">[</span>1<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># el puerto debe ser numérico</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">port<span style="color:#008080">=</span>sys<span style="color:#0000ff">.</span>argv<span style="color:#008080">[</span>2<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">modele<span style="color:#008080">=</span><span style="color:#a31515">r&quot;^\s*\d+\s*$&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">if</span> <span style="color:#0000ff">not</span> re<span style="color:#0000ff">.</span>match<span style="color:#008080">(</span>modele<span style="color:#008080">,</span>port<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Le port %s foit être un nombre entier positif&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>port<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">(</span>2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # conexión del cliente al servidor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  connexion<span style="color:#008080">=</span>socket<span style="color:#0000ff">.</span>create_connection<span style="color:#008080">((</span>hote<span style="color:#008080">,</span>int<span style="color:#008080">(</span>port<span style="color:#008080">)))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">except</span> socket<span style="color:#0000ff">.</span>error<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Echec de la connexion au site (%s,%s) : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>hote<span style="color:#008080">,</span>port<span style="color:#008080">,</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">(</span>3<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # bucle de entrada</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ligne<span style="color:#008080">=</span>raw_input<span style="color:#008080">(</span><span style="color:#a31515">&quot;Commande (rien pour arreter): &quot;</span><span style="color:#008080">)</span><span style="color:#0000ff">.</span>strip<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">while</span> ligne<span style="color:#008080">!=</span><span style="color:#a31515">&quot;&quot;</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se envía la línea al servidor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>send<span style="color:#008080">(</span><span style="color:#a31515">&quot;%s\n&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>ligne<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se espera la respuesta</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        reponse<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>recv<span style="color:#008080">(</span>1000<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;&lt;-- %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>reponse<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ligne<span style="color:#008080">=</span>raw_input<span style="color:#008080">(</span><span style="color:#a31515">&quot;Commande (rien pour arreter): &quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">except</span> socket<span style="color:#0000ff">.</span>error<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Echec de la connexion au site (%s,%s) : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>hote<span style="color:#008080">,</span>port<span style="color:#008080">,</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">(</span>3<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">finally</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se cierra la conexión</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Los resultados</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>El servidor se inicia en una primera ventana de comandos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cmd&gt;%python% inet_08.py 100
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Serveur d&#39;echo a l&#39;ecoute sur le port 100
+</code></pre></div>
+<p>Se inicia un primer cliente en una segunda ventana:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span>
+<span class="normal"><a href="#__codelineno-8-6">6</a></span>
+<span class="normal"><a href="#__codelineno-8-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>cmd&gt;%python% inet_06.py localhost 100
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>Commande (rien pour arreter): cmde 1 du client 1
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>[cmde 1 du client 1]
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>&lt;-- Hilo-2: CMDE 1 DU CLIENT 1
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>Commande (rien pour arreter): cmde 2 du client 1
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a>&lt;-- Hilo-2: CMDE 2 DU CLIENT 1
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a>Commande (rien pour arreter):
+</code></pre></div></td></tr></table></div>
+<p>El cliente recibe correctamente, en respuesta al comando que envía al servidor, ese mismo comando escrito en mayúsculas. Se inicia un segundo cliente en una tercera ventana:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span>
+<span class="normal"><a href="#__codelineno-9-4">4</a></span>
+<span class="normal"><a href="#__codelineno-9-5">5</a></span>
+<span class="normal"><a href="#__codelineno-9-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>cmd&gt;%python% inet_06.py localhost 100
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>Commande (rien pour arreter): cmde 1 du client 2
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>&lt;-- Hilo-3: CMDE 1 DU CLIENT 2
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>Commande (rien pour arreter): cmde 2 du client 2
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a>&lt;-- Hilo-3: CMDE 2 DU CLIENT 2
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>Commande (rien pour arreter):
+</code></pre></div></td></tr></table></div>
+<p>La consola del servidor queda entonces así:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span>
+<span class="normal"><a href="#__codelineno-10-3">3</a></span>
+<span class="normal"><a href="#__codelineno-10-4">4</a></span>
+<span class="normal"><a href="#__codelineno-10-5">5</a></span>
+<span class="normal"><a href="#__codelineno-10-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>cmd&gt;%python% inet_08.py 100
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>Serveur d&#39;echo a l&#39;ecoute sur le port 100
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a>client 127.0.0.1 : cmde 1 du client 1 (Thread-2)
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a>client 127.0.0.1 : cmde 2 du client 1 (Thread-2)
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a>client 127.0.0.1 : cmde 1 du client 2 (Thread-3)
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a>client 127.0.0.1 : cmde 2 du client 2 (Thread-3)
+</code></pre></div></td></tr></table></div>
+<p>Los clients se ejecutan correctamente en diferentes subprocesos. Para detener un cliente, basta con escribir un comando vacío.</p>
+<p><span id="refheading383282423505" name="refheading383282423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="116-servidor-tcp-generico">11.6. <span style="color: #4f81bd">Servidor Tcp genérico</span></h2>
+<p>Nos proponemos escribir un script en Python que </p>
+<ul>
+  <li>sería un servidor Tcp capaz de atender a un cliente a la vez,
+  </li>
+  <li>que acepte líneas de texto enviadas por el cliente,
+  </li>
+  <li>aceptar líneas de texto procedentes del teclado y que se envían como respuesta al cliente.
+  </li>
+</ul>
+
+<p>De este modo, es el usuario que teclea quien actúa como servidor:</p>
+<ul>
+  <li>ve en su consola las líneas de texto enviadas por el cliente;
+  </li>
+  <li>y le responde escribiendo la respuesta en el teclado. 
+  </li>
+</ul>
+
+<p>De este modo, puede adaptarse a cualquier tipo de cliente. Por eso lo llamaremos «servidor Tcp genérico». Es una herramienta práctica para descubrir protocolos de comunicación Tcp. En el siguiente ejemplo, el cliente Tcp será un navegador web, lo que nos permitirá descubrir el protocolo Http utilizado por los clients web.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000054F000000EAB57E044F.png" width="680" height="117" style="display:inline-block; margin:4px;width:17.979cm;height:3.096cm;" class="odt-zoomable" data-zoom-src="images/100000000000054F000000EAB57E044F.png" /></td></tr></table>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">El programa (inet_10)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># servidor tcp genérico</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># carga de archivos de encabezado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> re<span style="color:#008080">,</span>sys<span style="color:#008080">,</span>SocketServer<span style="color:#008080">,</span>threading</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># servidor genérico tcp</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> MyTCPHandler<span style="color:#008080">(</span>SocketServer<span style="color:#0000ff">.</span>StreamRequestHandler<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> handle<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se muestra el cliente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;client %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>client_address<span style="color:#008080">[</span>0<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se crea un subproceso para leer los comandos del cliente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        thread_lecture <span style="color:#008080">=</span> threading<span style="color:#0000ff">.</span>Thread<span style="color:#008080">(</span>target<span style="color:#008080">=</span>self<span style="color:#0000ff">.</span>lecture<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        thread_lecture<span style="color:#0000ff">.</span>start<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # parada ante el comando «bye»</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # lectura del comando introducido con el teclado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        cmde<span style="color:#008080">=</span>raw_input<span style="color:#008080">(</span><span style="color:#a31515">&quot;--&gt; &quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">while</span> cmde<span style="color:#008080">!=</span><span style="color:#a31515">&quot;bye&quot;</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # envío del comando al cliente. self.wfile es el flujo de escritura hacia el cliente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            self<span style="color:#0000ff">.</span>wfile<span style="color:#0000ff">.</span>write<span style="color:#008080">(</span><span style="color:#a31515">&quot;%s\n&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>cmde<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # lectura del siguiente comando</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            cmde<span style="color:#008080">=</span>raw_input<span style="color:#008080">(</span><span style="color:#a31515">&quot;--&gt; &quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> lecture<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se muestran todas las líneas enviadas por el cliente hasta recibir el comando «bye»</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ligne<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">while</span> ligne<span style="color:#008080">!=</span><span style="color:#a31515">&quot;bye&quot;</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # las líneas de texto del cliente se leen con el método readline</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            ligne <span style="color:#008080">=</span> self<span style="color:#0000ff">.</span>rfile<span style="color:#0000ff">.</span>readline<span style="color:#008080">()</span><span style="color:#0000ff">.</span>strip<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # seguimiento de la consola</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;&lt;--- %s : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>client_address<span style="color:#008080">[</span>0<span style="color:#008080">],</span> ligne<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ------------------------------------------------------ main        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># sintaxis de llamada: argv[0] puerto</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># el servidor se inicia en el puerto indicado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Datos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">syntaxe<span style="color:#008080">=</span><span style="color:#a31515">&quot;syntaxe : %s port&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>sys<span style="color:#0000ff">.</span>argv<span style="color:#008080">[</span>0<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">#------------------------------------- se comprueba la llamada</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># debe haber un único argumento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">nbArguments<span style="color:#008080">=</span>len<span style="color:#008080">(</span>sys<span style="color:#0000ff">.</span>argv<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">if</span> nbArguments<span style="color:#008080">!=</span>2<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> syntaxe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">(</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># el puerto debe ser numérico</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">port<span style="color:#008080">=</span>sys<span style="color:#0000ff">.</span>argv<span style="color:#008080">[</span>1<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">modele<span style="color:#008080">=</span><span style="color:#a31515">r&quot;^\s*\d+\s*$&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">if</span> <span style="color:#0000ff">not</span> re<span style="color:#0000ff">.</span>match<span style="color:#008080">(</span>modele<span style="color:#008080">,</span>port<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Le port %s n&#x27;est pas un nombre entier positif\n&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>port<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">(</span>2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># inicio del servidor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">host<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">server <span style="color:#008080">=</span> SocketServer<span style="color:#0000ff">.</span>TCPServer<span style="color:#008080">((</span>host<span style="color:#008080">,</span> int<span style="color:#008080">(</span>port<span style="color:#008080">)),</span> MyTCPHandler<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Service tcp generique lance sur le port %s. Arret par Ctrl-C&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>port<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">server<span style="color:#0000ff">.</span>serve_forever<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p>Notas:</p>
+<ul>
+  <li>línea 57: el servidor Tcp será una instancia de la clase <i>SocketServer.TCPServer</i>. El constructor de esta clase admite dos parámetros:
+    <ul>
+      <li>el primer parámetro es una tupla de dos elementos (<i>host, port</i>), donde <i>host </i>es la máquina en la que opera el servicio (generalmente <i>localhost</i>) y <i>port</i>, el puerto en el que el servicio espera (escucha) las solicitudes de clients;
+      </li>
+      <li>el segundo parámetro especifica la clase de servicio de un cliente. Cuando un cliente se conecta, se crea una instancia de la clase de servicio y es su método <i>handle </i>el que debe gestionar la conexión con el cliente.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>El servidor Tcp <em>SocketServer.TCPServer</em> no es multihilo. Atiende a un cliente a la vez;</p>
+<ul>
+  <li>línea 59: se ejecuta el método <i>serve_forever </i>del servidor Tcp. Se trata de un bucle infinito de espera de clients;
+  </li>
+  <li>línea 9: el servidor Tcp es aquí una clase derivada de la clase <i>SocketServer.StreamRequestHandler</i>. Esto permite considerar los flujos de datos intercambiados con el cliente como archivos de texto. Ya nos hemos encontrado con esta clase. Disponemos de los métodos:
+    <ul>
+      <li><i>readline </i>para leer una línea de texto procedente del cliente;
+      </li>
+      <li><i>write </i>para enviarle líneas de texto.
+      </li>
+    </ul>
+  </li>
+  <li>línea 12: <i>self.client_address[0] </i>es la dirección Ip del cliente;
+  </li>
+  <li>línea 14: el servidor Tcp se comunicará con el cliente mediante dos subprocesos 
+    <ul>
+      <li>un subproceso de lectura de las líneas del cliente;
+      </li>
+      <li>un subproceso para escribir líneas al cliente.
+      </li>
+    </ul>
+  </li>
+  <li>línea 14: se crea el subproceso de lectura de las líneas del cliente. Su parámetro <i>target </i>establece el método que ejecuta el subproceso. Es el definido en la línea 25;
+  </li>
+  <li>línea 25: se inicia el subproceso de lectura;
+  </li>
+  <li>líneas 25-32: el método ejecutado por el hilo de lectura;
+  </li>
+  <li>línea 28: el hilo de lectura lee todas las líneas de texto enviadas por el cliente hasta recibir la línea «bye»;
+  </li>
+  <li>línea 18: aquí nos encontramos en el hilo de escritura al cliente. El principio consiste en enviar al cliente todas las líneas de texto tecleadas por el usuario.
+  </li>
+</ul>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Los resultados</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>El servidor</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>dos&gt;%python% inet_10.py 100
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>Service tcp generique lance sur le port 100. Arret par Ctrl-C
+</code></pre></div>
+<p>El navegador del cliente</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014000000042281F2627.png" width="224" height="46" style="display:inline-block; margin:4px;width:5.93cm;height:1.221cm;" class="odt-zoomable" data-zoom-src="images/100000000000014000000042281F2627.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>La solicitud recibida por el servidor</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-12-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-12-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-12-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-12-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-12-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-12-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-12-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-12-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-12-10">10</a></span>
+<span class="normal"><a href="#__codelineno-12-11">11</a></span>
+<span class="normal"><a href="#__codelineno-12-12">12</a></span>
+<span class="normal"><a href="#__codelineno-12-13">13</a></span>
+<span class="normal"><a href="#__codelineno-12-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="n">dos</span><span class="o">&gt;%</span><span class="n">python</span><span class="o">%</span> <span class="n">inet_10</span><span class="o">.</span><span class="n">py</span> <span class="mi">100</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="n">Service</span> <span class="n">tcp</span> <span class="n">generique</span> <span class="n">lance</span> <span class="n">sur</span> <span class="n">le</span> <span class="n">port</span> <span class="mf">100.</span> <span class="n">Arret</span> <span class="n">par</span> <span class="n">Ctrl</span><span class="o">-</span><span class="n">C</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="n">client</span> <span class="mf">127.0.0.1</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="o">&lt;---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span> <span class="n">GET</span> <span class="o">/</span> <span class="n">HTTP</span><span class="o">/</span><span class="mf">1.1</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5"></a><span class="o">&lt;--&gt;</span> <span class="o">---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span> <span class="n">Host</span><span class="p">:</span> <span class="n">localhost</span><span class="p">:</span><span class="mi">100</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6"></a><span class="o">&lt;---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span> <span class="n">User</span><span class="o">-</span><span class="n">Agent</span><span class="p">:</span> <span class="n">Mozilla</span><span class="o">/</span><span class="mf">5.0</span> <span class="p">(</span><span class="n">Windows</span><span class="p">;</span> <span class="n">U</span><span class="p">;</span> <span class="n">Windows</span> <span class="n">NT</span> <span class="mf">5.1</span><span class="p">;</span> <span class="n">fr</span><span class="p">;</span> <span class="n">rv</span><span class="p">:</span><span class="mf">1.9.2.10</span><span class="p">)</span> <span class="n">Gecko</span><span class="o">/</span><span class="mi">20100914</span> <span class="n">Firefox</span><span class="o">/</span><span class="mf">3.6.10</span> <span class="n">GTB7</span><span class="mf">.1</span> <span class="p">(</span> <span class="o">.</span><span class="n">NET</span> <span class="n">CLR</span> <span class="mf">3.5.30729</span><span class="p">)</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="o">&lt;---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span> <span class="n">Accept</span><span class="p">:</span> <span class="n">text</span><span class="o">/</span><span class="n">html</span><span class="p">,</span><span class="n">application</span><span class="o">/</span><span class="n">xhtml</span><span class="o">+</span><span class="n">xml</span><span class="p">,</span><span class="n">application</span><span class="o">/</span><span class="n">xml</span><span class="p">;</span><span class="n">q</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span><span class="o">*/*</span><span class="p">;</span><span class="n">q</span><span class="o">=</span><span class="mf">0.8</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8"></a><span class="o">&lt;---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span> <span class="n">Accept</span><span class="o">-</span><span class="n">Language</span><span class="p">:</span> <span class="n">fr</span><span class="p">,</span><span class="n">fr</span><span class="o">-</span><span class="n">fr</span><span class="p">;</span><span class="n">q</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span><span class="n">en</span><span class="p">;</span><span class="n">q</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="n">en</span><span class="o">-</span><span class="n">us</span><span class="p">;</span><span class="n">q</span><span class="o">=</span><span class="mf">0.3</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9"></a><span class="o">&lt;---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span> <span class="n">Accept</span><span class="o">-</span><span class="n">Encoding</span><span class="p">:</span> <span class="n">gzip</span><span class="p">,</span><span class="n">deflate</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10"></a><span class="o">&lt;---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span> <span class="n">Accept</span><span class="o">-</span><span class="n">Charset</span><span class="p">:</span> <span class="n">ISO</span><span class="o">-</span><span class="mi">8859</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">utf</span><span class="o">-</span><span class="mi">8</span><span class="p">;</span><span class="n">q</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span><span class="o">*</span><span class="p">;</span><span class="n">q</span><span class="o">=</span><span class="mf">0.7</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11"></a><span class="o">&lt;---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span> <span class="n">Keep</span><span class="o">-</span><span class="n">Alive</span><span class="p">:</span> <span class="mi">115</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12"></a><span class="o">&lt;---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span> <span class="n">Connection</span><span class="p">:</span> <span class="n">keep</span><span class="o">-</span><span class="n">alive</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13"></a><span class="o">&lt;---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span> <span class="n">Cache</span><span class="o">-</span><span class="n">Control</span><span class="p">:</span> <span class="nb">max</span><span class="o">-</span><span class="n">age</span><span class="o">=</span><span class="mi">0</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14"></a><span class="o">&lt;---</span> <span class="mf">127.0.0.1</span> <span class="p">:</span>
+</code></pre></div></td></tr></table></div>
+<p>La respuesta del servidor introducida por el usuario con el teclado (sin el signo --&gt;)</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span>
+<span class="normal"><a href="#__codelineno-13-2">2</a></span>
+<span class="normal"><a href="#__codelineno-13-3">3</a></span>
+<span class="normal"><a href="#__codelineno-13-4">4</a></span>
+<span class="normal"><a href="#__codelineno-13-5">5</a></span>
+<span class="normal"><a href="#__codelineno-13-6">6</a></span>
+<span class="normal"><a href="#__codelineno-13-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-13-2" name="__codelineno-13-2"></a>--&gt; Servidor: servidor tcp genérico
+<a id="__codelineno-13-3" name="__codelineno-13-3"></a>--&gt; Conexión: close
+<a id="__codelineno-13-4" name="__codelineno-13-4"></a>--&gt; Tipo de contenido: text/html
+<a id="__codelineno-13-5" name="__codelineno-13-5"></a>--&gt;
+<a id="__codelineno-13-6" name="__codelineno-13-6"></a>--&gt; <span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;&lt;</span><span class="nt">body</span><span class="p">&gt;&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Servidor tcp genérico<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;&lt;/</span><span class="nt">body</span><span class="p">&gt;&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7"></a>--&gt; adiós
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>líneas 1-5: respuesta Http enviada al cliente;
+  </li>
+  <li>línea 6: la página Html enviada al cliente;
+  </li>
+  <li>línea 7: fin del diálogo con el cliente. El servicio al cliente va a terminar y la conexión se va a cerrar, lo que interrumpirá bruscamente el hilo de lectura de las líneas de texto enviadas por el cliente;
+  </li>
+  <li>las líneas 1-5 de la respuesta Http enviada al cliente tienen el siguiente significado:
+  </li>
+  <li>línea 1: se ha encontrado el recurso solicitado por el cliente;
+  </li>
+  <li>línea 2: identificación del servidor;
+  </li>
+  <li>línea 3: el servidor cerrará la conexión tras enviar el recurso;
+  </li>
+  <li>línea 4: naturaleza del recurso enviado por el servidor: un documento Html;
+  </li>
+  <li>línea 5: una línea vacía.
+  </li>
+</ul>
+
+<p>La página mostrada por el navegador [1]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005EA000000ED7D7ED716.png" width="680" height="106" style="display:inline-block; margin:4px;width:17.997cm;height:2.817cm;" class="odt-zoomable" data-zoom-src="images/10000000000005EA000000ED7D7ED716.png" /></td></tr></table>
+
+<p>Si se muestra el código fuente recibido por el navegador [2], se observa que el código HTML recibido por el navegador web  es efectivamente el que se le había enviado.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Este tutorial, escrito por <strong>Serge Tahé</strong>, se pone a disposición del público bajo los términos de la
+<em>Licencia Creative Commons Reconocimiento – No comercial –
+CompartirIgual 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

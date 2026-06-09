@@ -1,0 +1,1200 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introducción a Python 2.7 a través de ejemplos">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/es-python2.7-mars-2012/ejercicio-impots-con-mysql.html">
+      
+      
+        <link rel="prev" href="uso-de-sgbd-mysql.html">
+      
+      
+        <link rel="next" href="las-funciones-de-red-de-python.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>10. Ejercicio [IMPOTS] con MySQL - Introducción a Python 2.7 a través de ejemplos</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introducción a Python 2.7 a través de ejemplos";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#10-ejercicio-impots-con-mysql" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introducción a Python 2.7 a través de ejemplos" class="md-header__button md-logo" aria-label="Introducción a Python 2.7 a través de ejemplos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introducción a Python 2.7 a través de ejemplos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              10. Ejercicio [IMPOTS] con MySQL
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Cambiar al modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar al modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/es-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introducción a Python 2.7 a través de ejemplos" class="md-nav__button md-logo" aria-label="Introducción a Python 2.7 a través de ejemplos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introducción a Python 2.7 a través de ejemplos
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/es-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bienvenidos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="prologo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Prólogo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="instalacion-de-un-interprete-de-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Instalación de un intérprete de Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conceptos-basicos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Conceptos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-practico---impots.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Ejercicio práctico – [IMPOTS]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="las-clases-y-los-objetos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Las clases y los objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="las-excepciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Las excepciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="arquitectura-por-capas-y-programacion-por-interfaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Arquitectura por capas y programación por interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-practico-impots-con-una-arquitec-e-en-capas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Ejercicio práctico: [IMPOTS] con una arquitec e en capas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uso-de-sgbd-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Uso de SGBD MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Ejercicio [IMPOTS] con MySQL
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="ejercicio-impots-con-mysql.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Ejercicio [IMPOTS] con MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#101-transferencia-de-un-archivo-de-texto-a-una-tabla-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. Transferencia de un archivo de texto a una tabla MySQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#102-el-programa-de-calculo-de-impuestos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. El programa de cálculo de impuestos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#103-la-clase-impotsmysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3. La clase [ImpotsMySQL]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#104-el-script-de-consola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4. El script de consola
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="las-funciones-de-red-de-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Las funciones de red de Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="servicios-web-en-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Servicios web en Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-impots-con-un-servicio-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Ejercicio [IMPOTS] con un servicio WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="procesamiento-de-documentos-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Procesamiento de documentos XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-impots-con-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Ejercicio [IMPOTS] con XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading383102423505" name="refheading383102423505" class="odt-bookmark-anchor"></span>
+<span id="exo-impots-mysql" name="exo-impots-mysql" class="odt-bookmark-anchor"></span></p>
+<h1 id="10-ejercicio-impots-con-mysql">10. <span style="color: #365f91">Ejercicio [IMPOTS] con MySQL</span></h1>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017A00000264ABA925B0.png" width="189" height="306" style="display:inline-block; margin:4px;width:5.001cm;height:8.096cm;" class="odt-zoomable" data-zoom-src="images/100000000000017A00000264ABA925B0.png" /></td></tr></table>
+
+<p><span id="refheading383122423505" name="refheading383122423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="101-transferencia-de-un-archivo-de-texto-a-una-tabla-mysql">10.1. <span style="color: #4f81bd"><strong>Transferencia de un archivo de texto a una tabla MySQL</strong></span></h2>
+<p>El siguiente script transferirá los datos del siguiente archivo de texto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>12620:13190:15640:24740:31810:39970:48360:55790:92970:127860:151250:172040:195000:0
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>0:0.05:0.1:0.15:0.2:0.25:0.3:0.35:0.4:0.45:0.5:0.55:0.6:0.65
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>0:631:1290.5:272.5:3309.5:4900:6898.5:9316.5:12106:16754.5:23147.5:30710:39312:49062
+</code></pre></div>
+<p>a la tabla [impots] de la base de datos MySQL [dbimpots] siguiente:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000F60000016E62B20100.png" width="172" height="256" style="display:inline-block; margin:4px;width:4.56cm;height:6.78cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F60000016E62B20100.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>La conexión a la base de datos [dbimpots] se realizará con la identidad (root,&quot;&quot;).</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Programa (impotstxt2mysql)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>Vamos a utilizar la siguiente arquitectura:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004980000017076A05157.png" width="588" height="184" style="display:inline-block; margin:4px;width:15.558cm;height:4.868cm;" class="odt-zoomable" data-zoom-src="images/10000000000004980000017076A05157.png" /></td></tr></table>
+
+<p>El script [console] que vamos a escribir utilizará la clase [ImpotsFile] para acceder a los datos del archivo de texto. El acceso de escritura a la base de datos se realizará con los métodos vistos anteriormente.</p>
+<p>El código del script es el siguiente:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># importación del módulo de clases de impuestos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> impots <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> re</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> copyToMysql<span style="color:#008080">(</span>limites<span style="color:#008080">,</span>coeffR<span style="color:#008080">,</span>coeffN<span style="color:#008080">,</span>HOTE<span style="color:#008080">,</span>USER<span style="color:#008080">,</span>PWD<span style="color:#008080">,</span>BASE<span style="color:#008080">,</span>TABLE<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # copia las 3 tablas numéricas de límites, coeffR, coeffN</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # en la tabla TABLE de la base de datos mysql BASE</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # la base mysql se encuentra en la máquina HOTE</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # el usuario se identifica mediante USER y PWD</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se añaden las consultas SQL a una lista</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # eliminación de la tabla</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    requetes<span style="color:#008080">=[</span><span style="color:#a31515">&quot;drop table %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>TABLE<span style="color:#008080">)]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # creación de la tabla</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    requete<span style="color:#008080">=</span><span style="color:#a31515">&quot;create table %s (limites decimal(10,2), coeffR decimal(6,2), coeffN decimal(10,2))&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>TABLE<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    requetes<span style="color:#0000ff">.</span>append<span style="color:#008080">(</span>requete<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # relleno</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">for</span> i <span style="color:#0000ff">in</span> range<span style="color:#008080">(</span>len<span style="color:#008080">(</span>limites<span style="color:#008080">)):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # consulta de inserción</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        requetes<span style="color:#0000ff">.</span>append<span style="color:#008080">(</span><span style="color:#a31515">&quot;insert into %s (limites,coeffR,coeffN) values (%s,%s,%s)&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>TABLE<span style="color:#008080">,</span>limites<span style="color:#008080">[</span>i<span style="color:#008080">],</span>coeffR<span style="color:#008080">[</span>i<span style="color:#008080">],</span>coeffN<span style="color:#008080">[</span>i<span style="color:#008080">]))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se ejecutan las órdenes SQL</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> executerCommandes<span style="color:#008080">(</span>HOTE<span style="color:#008080">,</span>USER<span style="color:#008080">,</span>PWD<span style="color:#008080">,</span>BASE<span style="color:#008080">,</span>requetes<span style="color:#008080">,</span>False<span style="color:#008080">,</span>False<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> executerCommandes<span style="color:#008080">(</span>HOTE<span style="color:#008080">,</span>ID<span style="color:#008080">,</span>PWD<span style="color:#008080">,</span>BASE<span style="color:#008080">,</span>requetes<span style="color:#008080">,</span>suivi<span style="color:#008080">=</span>False<span style="color:#008080">,</span>arret<span style="color:#008080">=</span>True<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # utiliza la conexión (HOTE,ID,PWD,BASE)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # ejecuta en esta conexión los comandos SQL contenidos en la lista de solicitudes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # si seguimiento=True, entonces cada ejecución de un comando SQL da lugar a una visualización que indica su éxito o su fracaso</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # si arret=False, la función se detiene ante el primer error encontrado; de lo contrario, ejecuta todos los comandos sql</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # la función devuelve una lista (número de errores, error1, error2, ...)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # conexión</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#008080">=</span>MySQLdb<span style="color:#0000ff">.</span>connect<span style="color:#008080">(</span>host<span style="color:#008080">=</span>HOTE<span style="color:#008080">,</span>user<span style="color:#008080">=</span>ID<span style="color:#008080">,</span>passwd<span style="color:#008080">=</span>PWD<span style="color:#008080">,</span>db<span style="color:#008080">=</span>BASE<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> MySQLdb<span style="color:#0000ff">.</span>OperationalError<span style="color:#008080">,</span>erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#008080">[</span>1<span style="color:#008080">,</span><span style="color:#a31515">&quot;Erreur lors de la connexion a MySQL sous l&#x27;identite (%s,%s,%s,%s) : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>HOTE<span style="color:#008080">,</span> ID<span style="color:#008080">,</span> PWD<span style="color:#008080">,</span> BASE<span style="color:#008080">,</span> erreur<span style="color:#008080">)]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se solicita un cursor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    curseur<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>cursor<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # ejecución de las consultas SQL contenidas en la lista de consultas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se ejecutan; al principio no hay errores</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    erreurs<span style="color:#008080">=[</span>0<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">for</span> i <span style="color:#0000ff">in</span> range<span style="color:#008080">(</span>len<span style="color:#008080">(</span>requetes<span style="color:#008080">)):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se guarda la consulta en una variable local</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        requete<span style="color:#008080">=</span>requetes<span style="color:#008080">[</span>i<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # ¿Tenemos una consulta vacía?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> re<span style="color:#0000ff">.</span>match<span style="color:#008080">(</span><span style="color:#a31515">r&quot;^\s*$&quot;</span><span style="color:#008080">,</span>requete<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">continue</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # ejecución de la consulta i</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        erreur<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            curseur<span style="color:#0000ff">.</span>execute<span style="color:#008080">(</span>requete<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">except</span> Exception<span style="color:#008080">,</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">pass</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # ¿Ha habido algún error?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # otro error</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            erreurs<span style="color:#008080">[</span>0<span style="color:#008080">]+=</span>1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # mensaje de error</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            msg<span style="color:#008080">=</span><span style="color:#a31515">&quot;%s : Erreur (%s)&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>requete<span style="color:#008080">[</span>0<span style="color:#008080">:</span>len<span style="color:#008080">(</span>requete<span style="color:#008080">)-</span>1<span style="color:#008080">],</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            erreurs<span style="color:#0000ff">.</span>append<span style="color:#008080">(</span>msg<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # ¿seguimiento en pantalla o no?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">if</span> suivi<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">print</span> msg</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # ¿se detiene?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">if</span> arret<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">return</span> erreurs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">else</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">if</span> suivi<span style="color:#008080">:</span> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                # ¿se muestra la consulta sin su marca de fin de línea?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;%s : Execution reussie&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>cutNewLineChar<span style="color:#008080">(</span>requete<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                # información sobre el resultado de la consulta ejecutada</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                afficherInfos<span style="color:#008080">(</span>curseur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # cierre de la conexión</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>commit<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> MySQLdb<span style="color:#0000ff">.</span>OperationalError<span style="color:#008080">,</span>erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # otro error</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        erreurs<span style="color:#008080">[</span>0<span style="color:#008080">]+=</span>1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # mensaje de error</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        msg<span style="color:#008080">=</span><span style="color:#a31515">&quot;%s : Erreur (%s)&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>requete<span style="color:#008080">,</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        erreurs<span style="color:#0000ff">.</span>append<span style="color:#008080">(</span>msg<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # retorno</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> erreurs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ------------------------------------------------ principal</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># identidad del usuario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">USER<span style="color:#008080">=</span><span style="color:#a31515">&quot;root&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PWD<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># la máquina host del SGBD</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOTE<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># identidad de la base</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">BASE<span style="color:#008080">=</span><span style="color:#a31515">&quot;dbimpots&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># identidad de la tabla de datos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">TABLE<span style="color:#008080">=</span><span style="color:#a31515">&quot;impots&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># el archivo de datos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">IMPOTS<span style="color:#008080">=</span><span style="color:#a31515">&quot;impots.txt&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># instanciación de la capa [dao]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    dao<span style="color:#008080">=</span>ImpotsFile<span style="color:#008080">(</span>IMPOTS<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">except</span> <span style="color:#008080">(</span>IOError<span style="color:#008080">,</span> ImpotsError<span style="color:#008080">)</span> <span style="color:#0000ff">as</span> infos<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;Une erreur s&#x27;est produite : {0}&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>infos<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># se transfieren los datos recuperados a una tabla mysql</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">erreurs<span style="color:#008080">=</span>copyToMysql<span style="color:#008080">(</span>dao<span style="color:#0000ff">.</span>limites<span style="color:#008080">,</span>dao<span style="color:#0000ff">.</span>coeffR<span style="color:#008080">,</span>dao<span style="color:#0000ff">.</span>coeffN<span style="color:#008080">,</span>HOTE<span style="color:#008080">,</span>USER<span style="color:#008080">,</span>PWD<span style="color:#008080">,</span>BASE<span style="color:#008080">,</span>TABLE<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">if</span> erreurs<span style="color:#008080">[</span>0<span style="color:#008080">]:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">for</span> i <span style="color:#0000ff">in</span> range<span style="color:#008080">(</span>1<span style="color:#008080">,</span>len<span style="color:#008080">(</span>erreurs<span style="color:#008080">)):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> erreurs<span style="color:#008080">[</span>i<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">else</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Transfert opere&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p>Notas:</p>
+<ul>
+  <li>líneas 106-110: se instancia la clase [ImpotsFile] presentada en el apartado<a href="ejercicio-practico-impots-con-una-arquitec-e-en-capas.html#impotsfile"><u><span style="color: #0563c1"> 8.1</span></u></a>;
+  </li>
+  <li>línea 113: las tablas <i>de límites</i>, <i>coeffR </i>y <i>coeffN</i>, se transfieren a una base MySQL;
+  </li>
+  <li>línea 8: la función <i>copyToMysql </i>ejecuta esta transferencia. La función <i>copyToMysql </i>crea una tabla de consultas a ejecutar y las ejecuta mediante la función <i>executerCommandes</i>, línea 25;
+  </li>
+  <li>líneas 28-89:   la función <i>executerCommandes </i>es la ya presentada anteriormente, en el apartado<a href="#executercommandes"><u><span style="color: #0563c1"> 9.7</span></u></a>, con una diferencia: en lugar de estar en un archivo de texto, las consultas se encuentran en una lista;
+  </li>
+</ul>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Resultados</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>El archivo de texto <em>impots.txt</em>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>12620:13190:15640:24740:31810:39970:48360:55790:92970:127860:151250:172040:195000:0
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>0:0.05:0.1:0.15:0.2:0.25:0.3:0.35:0.4:0.45:0.5:0.55:0.6:0.65
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>0:631:1290.5:272.5:3309.5:4900:6898.5:9316.5:12106:16754.5:23147.5:30710:39312:49062
+</code></pre></div>
+<p>Resultados en pantalla:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Transfert opéré
+</code></pre></div>
+<p>Verificación con phpMyAdmin:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000F60000016E62B20100.png" width="172" height="256" style="display:inline-block; margin:4px;width:4.56cm;height:6.78cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F60000016E62B20100.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p><span id="refheading383142423505" name="refheading383142423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="102-el-programa-de-calculo-de-impuestos">10.2. <span style="color: #4f81bd">El programa de cálculo de impuestos</span></h2>
+<p>Ahora que los datos necesarios para el cálculo del impuesto se encuentran en una base de datos, podemos escribir el script de cálculo del impuesto. Volvemos a utilizar una arquitectura de tres capas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004A2000000EC57FC3312.png" width="593" height="118" style="display:inline-block; margin:4px;width:15.69cm;height:3.122cm;" class="odt-zoomable" data-zoom-src="images/10000000000004A2000000EC57FC3312.png" /></td></tr></table>
+
+<p>La nueva capa [dao] se conectará a SGBD y MySQL, y será implementada por la clase [ImpotsMySQL]. Ofrecerá a la capa [metier] la misma interfaz que antes, compuesta por el único método <em>getData</em> que devuelve la tupla (<em>límites, coeffR, coeffN</em>). Por lo tanto, la capa [metier] no cambiará con respecto a la anterior version.</p>
+<p><span id="refheading378801855283005" name="refheading378801855283005" class="odt-bookmark-anchor"></span></p>
+<h2 id="103-la-clase-impotsmysql">10.3. <span style="color: #4f81bd">La clase [ImpotsMySQL]</span></h2>
+<p>La capa [dao] ahora está implementada por la siguiente clase [ImpotsMySQL] (archivo impots.py):</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> ImpotsMySQL<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # constructor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>HOTE<span style="color:#008080">,</span>USER<span style="color:#008080">,</span>PWD<span style="color:#008080">,</span>BASE<span style="color:#008080">,</span>TABLE<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # inicializa los atributos de límites, coeffR, coeffN</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # los datos necesarios para el cálculo del impuesto se han colocado en la tabla mysqL TABLE</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # perteneciente a la base BASE. La tabla tiene la siguiente estructura</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # límites decimal(10,2), coeffR decimal(10,2), coeffN decimal(10,2)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # la conexión a la base de datos mysql de la máquina HOTE se realiza con la identidad (USER,PWD)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # lanza una excepción si se produce un error</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # conexión a la base de datos mysql</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#008080">=</span>MySQLdb<span style="color:#0000ff">.</span>connect<span style="color:#008080">(</span>host<span style="color:#008080">=</span>HOTE<span style="color:#008080">,</span>user<span style="color:#008080">=</span>USER<span style="color:#008080">,</span>passwd<span style="color:#008080">=</span>PWD<span style="color:#008080">,</span>db<span style="color:#008080">=</span>BASE<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se solicita un cursor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        curseur<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>cursor<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # lectura en bloque de la tabla TABLE</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        requete<span style="color:#008080">=</span><span style="color:#a31515">&quot;select limites,coeffR,coeffN from %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>TABLE<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # ejecuta la consulta [requete] en la base [base] de la conexión [connexion]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        curseur<span style="color:#0000ff">.</span>execute<span style="color:#008080">(</span>requete<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # procesamiento del resultado de la consulta</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ligne<span style="color:#008080">=</span>curseur<span style="color:#0000ff">.</span>fetchone<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>limites<span style="color:#008080">=[]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>coeffR<span style="color:#008080">=[]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>coeffN<span style="color:#008080">=[]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">while</span><span style="color:#008080">(</span>ligne<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # línea actual</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            self<span style="color:#0000ff">.</span>limites<span style="color:#0000ff">.</span>append<span style="color:#008080">(</span>ligne<span style="color:#008080">[</span>0<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            self<span style="color:#0000ff">.</span>coeffR<span style="color:#0000ff">.</span>append<span style="color:#008080">(</span>ligne<span style="color:#008080">[</span>1<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            self<span style="color:#0000ff">.</span>coeffN<span style="color:#0000ff">.</span>append<span style="color:#008080">(</span>ligne<span style="color:#008080">[</span>2<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # línea siguiente</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            ligne<span style="color:#008080">=</span>curseur<span style="color:#0000ff">.</span>fetchone<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # desconexión</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getData<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>limites<span style="color:#008080">,</span> self<span style="color:#0000ff">.</span>coeffR<span style="color:#008080">,</span> self<span style="color:#0000ff">.</span>coeffN<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p>Notas:</p>
+<ul>
+  <li>línea 18: la consulta SQL SELECT que solicita los datos de la base de datos MySQL. Las líneas de resultados de SELECT son procesadas posteriormente una a una por [curseur.fetchone] (líneas 22 y 32) para crear las tablas <i>de límites</i>, <i>coeffR</i>, <i>coeffN </i>(líneas 28-30);
+  </li>
+  <li>el método <i>getData </i>de la interfaz de la capa [dao].
+  </li>
+</ul>
+
+<p><span id="refheading378821855283005" name="refheading378821855283005" class="odt-bookmark-anchor"></span></p>
+<h2 id="104-el-script-de-consola">10.4. <span style="color: #4f81bd">El script de consola</span></h2>
+<p>El código del script de consola (impots_04) es el siguiente:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># importación del módulo de las clases Impuestos*</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> impots <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ------------------------------------------------ main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># la identidad del usuario</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">USER<span style="color:#008080">=</span><span style="color:#a31515">&quot;root&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PWD<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># la máquina host del SGBD</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOTE<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># identidad de la base de datos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">BASE<span style="color:#008080">=</span><span style="color:#a31515">&quot;dbimpots&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># identidad de la tabla de datos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">TABLE<span style="color:#008080">=</span><span style="color:#a31515">&quot;impots&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># archivo de entrada</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">DATA<span style="color:#008080">=</span><span style="color:#a31515">&quot;data.txt&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># archivo de salida</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">RESULTATS<span style="color:#008080">=</span><span style="color:#a31515">&quot;resultats.txt&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># instanciación de la capa [metier]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    metier<span style="color:#008080">=</span>ImpotsMetier<span style="color:#008080">(</span>ImpotsMySQL<span style="color:#008080">(</span>HOTE<span style="color:#008080">,</span>USER<span style="color:#008080">,</span>PWD<span style="color:#008080">,</span>BASE<span style="color:#008080">,</span>TABLE<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">except</span> <span style="color:#008080">(</span>IOError<span style="color:#008080">,</span> ImpotsError<span style="color:#008080">)</span> <span style="color:#0000ff">as</span> infos<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;Une erreur s&#x27;est produite : {0}&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>infos<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># los datos necesarios para el cálculo del impuesto se han colocado en el archivo IMPOTS</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># a razón de una línea por tabla en el formato</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># val1:val2:val3,...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># lectura de los datos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    data<span style="color:#008080">=</span>open<span style="color:#008080">(</span>DATA<span style="color:#008080">,</span><span style="color:#a31515">&quot;r&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">except</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Impossible d&#x27;ouvrir en lecture le fichier des donnees [DATA]&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># apertura del archivo de resultados</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    resultats<span style="color:#008080">=</span>open<span style="color:#008080">(</span>RESULTATS<span style="color:#008080">,</span><span style="color:#a31515">&quot;w&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">except</span><span style="color:#008080">:</span>  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Impossible de creer le fichier des résultats [RESULTATS]&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sys<span style="color:#0000ff">.</span>exit<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># utilidades</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">u<span style="color:#008080">=</span>Utilitaires<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># se procesa la línea actual del archivo de datos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">ligne<span style="color:#008080">=</span>data<span style="color:#0000ff">.</span>readline<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">while</span><span style="color:#008080">(</span>ligne <span style="color:#008080">!=</span> <span style="color:#a31515">&#x27;&#x27;</span><span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se elimina el posible carácter de fin de línea</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ligne<span style="color:#008080">=</span>u<span style="color:#0000ff">.</span>cutNewLineChar<span style="color:#008080">(</span>ligne<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se recuperan los 3 campos «casado:hijos:salario» que forman la línea</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">(</span>marie<span style="color:#008080">,</span>enfants<span style="color:#008080">,</span>salaire<span style="color:#008080">)=</span>ligne<span style="color:#0000ff">.</span>split<span style="color:#008080">(</span><span style="color:#a31515">&quot;,&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    enfants<span style="color:#008080">=</span>int<span style="color:#008080">(</span>enfants<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    salaire<span style="color:#008080">=</span>int<span style="color:#008080">(</span>salaire<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se calcula el impuesto</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    impot<span style="color:#008080">=</span>metier<span style="color:#0000ff">.</span>calculer<span style="color:#008080">(</span>marie<span style="color:#008080">,</span>enfants<span style="color:#008080">,</span>salaire<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se introduce el resultado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    resultats<span style="color:#0000ff">.</span>write<span style="color:#008080">(</span><span style="color:#a31515">&quot;{0}:{1}:{2}:{3}\n&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>marie<span style="color:#008080">,</span>enfants<span style="color:#008080">,</span>salaire<span style="color:#008080">,</span>impot<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # se lee una nueva línea</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ligne<span style="color:#008080">=</span>data<span style="color:#0000ff">.</span>readline<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># se cierran los archivos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">data<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">resultats<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p>Notas:</p>
+<ul>
+  <li>línea 23: instanciación de las capas [dao] y [metier];
+  </li>
+  <li>el resto del código es conocido.
+  </li>
+</ul>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Resultados</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>Los mismos que con las versiones anteriores del ejercicio.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Este tutorial, escrito por <strong>Serge Tahé</strong>, se pone a disposición del público bajo los términos de la
+<em>Licencia Creative Commons Reconocimiento – No comercial –
+CompartirIgual 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

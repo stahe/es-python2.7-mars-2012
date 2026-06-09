@@ -1,0 +1,1464 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introducción a Python 2.7 a través de ejemplos">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/es-python2.7-mars-2012/arquitectura-por-capas-y-programacion-por-interfaces.html">
+      
+      
+        <link rel="prev" href="las-excepciones.html">
+      
+      
+        <link rel="next" href="ejercicio-practico-impots-con-una-arquitec-e-en-capas.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>7. Arquitectura por capas y programación por interfaces - Introducción a Python 2.7 a través de ejemplos</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introducción a Python 2.7 a través de ejemplos";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7-arquitectura-por-capas-y-programacion-por-interfaces" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introducción a Python 2.7 a través de ejemplos" class="md-header__button md-logo" aria-label="Introducción a Python 2.7 a través de ejemplos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introducción a Python 2.7 a través de ejemplos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. Arquitectura por capas y programación por interfaces
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Cambiar al modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar al modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/es-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introducción a Python 2.7 a través de ejemplos" class="md-nav__button md-logo" aria-label="Introducción a Python 2.7 a través de ejemplos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introducción a Python 2.7 a través de ejemplos
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/es-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bienvenidos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="prologo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Prólogo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="instalacion-de-un-interprete-de-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Instalación de un intérprete de Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conceptos-basicos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Conceptos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-practico---impots.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Ejercicio práctico – [IMPOTS]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="las-clases-y-los-objetos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Las clases y los objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="las-excepciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Las excepciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Arquitectura por capas y programación por interfaces
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="arquitectura-por-capas-y-programacion-por-interfaces.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Arquitectura por capas y programación por interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Introducción
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72-las-entidades-de-la-aplicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Las entidades de la aplicación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-la-capa-dao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. La capa [dao]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74-la-capa-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. La capa [métier]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75-la-capa-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. La capa [console]
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-practico-impots-con-una-arquitec-e-en-capas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Ejercicio práctico: [IMPOTS] con una arquitec e en capas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uso-de-sgbd-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Uso de SGBD MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-impots-con-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Ejercicio [IMPOTS] con MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="las-funciones-de-red-de-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Las funciones de red de Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="servicios-web-en-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Servicios web en Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-impots-con-un-servicio-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Ejercicio [IMPOTS] con un servicio WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="procesamiento-de-documentos-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Procesamiento de documentos XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ejercicio-impots-con-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Ejercicio [IMPOTS] con XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading408941886864318" name="refheading408941886864318" class="odt-bookmark-anchor"></span></p>
+<h1 id="7-arquitectura-por-capas-y-programacion-por-interfaces">7. <span style="color: #365f91">Arquitectura por capas y programación por interfaces</span></h1>
+<p><span id="refheading408961886864318" name="refheading408961886864318" class="odt-bookmark-anchor"></span></p>
+<h2 id="71-introduccion">7.1. <span style="color: #4f81bd">Introducción</span></h2>
+<p>Nos proponemos escribir una aplicación que permita visualizar las notas de los alumnos de un instituto. Esta aplicación tendrá una arquitectura multicapa:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000569000001177786E7B8.png" width="680" height="137" style="display:inline-block; margin:4px;width:17.997cm;height:3.625cm;" class="odt-zoomable" data-zoom-src="images/1000000000000569000001177786E7B8.png" /></td></tr></table>
+
+<ul>
+  <li>la capa [présentation] es la capa en contacto con el usuario de la aplicación.
+  </li>
+  <li>La capa [metier] implementa las reglas de gestión de la aplicación, como el cálculo de un salario o de una factura. Esta capa utiliza datos procedentes del usuario a través de la capa [présentation] y de SGBD a través de la capa [dao].
+  </li>
+  <li>La capa [dao] (<b>Data </b>Access Objects) gestiona el acceso a los datos de SGBD.
+  </li>
+</ul>
+
+<p>Ilustraremos esta arquitectura con una sencilla aplicación de consola:</p>
+<ul>
+  <li>no habrá base de datos,
+  </li>
+  <li>la capa [dao] gestionará las entidades <i>Alumno</i>, <i>Clase</i>, <i>Asignatura </i>y <i>Nota, </i>lo que permitirá gestionar las notas de los alumnos,
+  </li>
+  <li>la capa [métier] permitirá calcular indicadores sobre las notas de un alumno concreto,
+  </li>
+  <li>la capa [présentation] será una aplicación de consola que mostrará los resultados calculados por la capa [métier].
+  </li>
+</ul>
+
+<p>El proyecto de Visual Studio de la aplicación es el siguiente:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000B600000080FC6A7E5F.png" width="127" height="90" style="display:inline-block; margin:4px;width:3.371cm;height:2.371cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B600000080FC6A7E5F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p><span id="refheading408981886864318" name="refheading408981886864318" class="odt-bookmark-anchor"></span></p>
+<h2 id="72-las-entidades-de-la-aplicacion">7.2. <span style="color: #4f81bd">Las entidades de la aplicación</span></h2>
+<p>Las entidades son objetos. Aquí tendremos cuatro clases para cada una de las entidades: <em>Alumno</em>, <em>Clase</em>, <em>Asignatura</em> y <em>Nota</em>.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010F000000C28EB4D827.png" width="136" height="97" style="display:inline-block; margin:4px;width:3.586cm;height:2.566cm;" class="odt-zoomable" data-zoom-src="images/100000000000010F000000C28EB4D827.png" /></td></tr></table>
+
+<p>El archivo [entites.py] agrupa cuatro clases.</p>
+<p>La clase [Classe] representa una clase de secundaria:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Classe<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # constructor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>id<span style="color:#008080">,</span>nom<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se guardan los parámetros</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>id<span style="color:#008080">=</span>id</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>nom<span style="color:#008080">=</span>nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # toString</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __str__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Classe[{0},{1}]&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>id<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>nom<span style="color:#008080">)</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>líneas 3-6: una clase se define mediante un n.º <i>id </i>(línea 5) y un <i>nombre </i>(línea 6);
+  </li>
+  <li>líneas 9-10: el método de visualización de la clase.
+  </li>
+</ul>
+
+<p>La clase [Matiere] es la siguiente:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Matiere<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # fabricante</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>id<span style="color:#008080">,</span>nom<span style="color:#008080">,</span>coefficient<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se guardan los parámetros</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>id<span style="color:#008080">=</span>id</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>nom<span style="color:#008080">=</span>nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>coefficient<span style="color:#008080">=</span>coefficient</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # toString</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __str__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Matiere[{0},{1},{2}]&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>id<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>nom<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>coefficient<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+  <li>líneas 3-7: una asignatura se define por su n.º (línea 5), su nombre (línea 6) y su coeficiente (línea 7);
+  </li>
+  <li>líneas 10-11: el método de visualización de la asignatura.
+  </li>
+</ul>
+
+<p>La clase [Eleve] es la siguiente:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Eleve<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # fabricante</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>id<span style="color:#008080">,</span>nom<span style="color:#008080">,</span>prenom<span style="color:#008080">,</span>classe<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se guardan los parámetros</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>id<span style="color:#008080">=</span>id</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>nom<span style="color:#008080">=</span>nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>prenom<span style="color:#008080">=</span>prenom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>classe<span style="color:#008080">=</span>classe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # toString</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __str__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Eleve[{0},{1},{2},{3}]&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>id<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>prenom<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>nom<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>classe<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+  <li>líneas 3-8: un alumno se caracteriza por su n.º (línea 5), su apellido (línea 6), su nombre (línea 7) y su clase (línea 8). Este último parámetro es una referencia a un objeto [Classe];
+  </li>
+  <li>líneas 11-12: el método de visualización del alumno.
+  </li>
+</ul>
+
+<p>La clase [Note] es la siguiente:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Note<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # fabricante</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>id<span style="color:#008080">,</span>valeur<span style="color:#008080">,</span>eleve<span style="color:#008080">,</span>matiere<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se guardan los parámetros</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>id<span style="color:#008080">=</span>id</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>valeur<span style="color:#008080">=</span>valeur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>eleve<span style="color:#008080">=</span>eleve</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>matiere<span style="color:#008080">=</span>matiere</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # toString</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __str__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Note[{0},{1},{2},{3}]&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>id<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>valeur<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>eleve<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>matiere<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+  <li>líneas 3-8: un objeto [Note] se identifica por su número (línea 5), el valor de la nota (línea 6), una referencia al alumno que tiene esa nota (línea 7) y una referencia a la asignatura a la que corresponde la nota (línea 8);
+  </li>
+  <li>líneas 11-12: el método de visualización del objeto [Note].
+  </li>
+</ul>
+
+<p><span id="refheading409001886864318" name="refheading409001886864318" class="odt-bookmark-anchor"></span></p>
+<h2 id="73-la-capa-dao">7.3. <span style="color: #4f81bd">La capa [dao]</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000591000001203279ADFA.png" width="680" height="137" style="display:inline-block; margin:4px;width:17.997cm;height:3.635cm;" class="odt-zoomable" data-zoom-src="images/1000000000000591000001203279ADFA.png" /></td></tr></table>
+
+<p>La capa [dao] ofrecerá la siguiente interfaz a la capa [métier]:</p>
+<ul>
+  <li><i>getClasses </i>muestra la lista de clases del instituto;
+  </li>
+  <li><i>getMatieres </i>muestra la lista de asignaturas;
+  </li>
+  <li><i>getEleves </i>muestra la lista de alumnos;
+  </li>
+  <li><i>getNotes </i>muestra la lista de notas.
+  </li>
+</ul>
+
+<p>La capa [métier] solo utilizará estos métodos. No tiene por qué saber cómo se implementan. Estos datos pueden proceder de diferentes fuentes (almacenados en memoria, de una base de datos, de archivos de texto, etc.) sin que ello afecte a la capa [métier]. A esto se le llama <strong>programación por interfaces</strong>.</p>
+<p>La clase [Dao] implementa esta interfaz de la siguiente manera:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># importación del módulo de entidades</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> entites <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Dao<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # constructor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # instanciamos las clases</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        classe1<span style="color:#008080">=</span>Classe<span style="color:#008080">(</span>1<span style="color:#008080">,</span><span style="color:#a31515">&quot;classe1&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        classe2<span style="color:#008080">=</span>Classe<span style="color:#008080">(</span>2<span style="color:#008080">,</span><span style="color:#a31515">&quot;classe2&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>classes<span style="color:#008080">=[</span>classe1<span style="color:#008080">,</span>classe2<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # las asignaturas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        matiere1<span style="color:#008080">=</span>Matiere<span style="color:#008080">(</span>1<span style="color:#008080">,</span><span style="color:#a31515">&quot;matiere1&quot;</span><span style="color:#008080">,</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        matiere2<span style="color:#008080">=</span>Matiere<span style="color:#008080">(</span>2<span style="color:#008080">,</span><span style="color:#a31515">&quot;matiere2&quot;</span><span style="color:#008080">,</span>2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>matieres<span style="color:#008080">=[</span>matiere1<span style="color:#008080">,</span>matiere2<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # los alumnos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        eleve11<span style="color:#008080">=</span>Eleve<span style="color:#008080">(</span>11<span style="color:#008080">,</span><span style="color:#a31515">&quot;nom1&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;prenom1&quot;</span><span style="color:#008080">,</span>classe1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        eleve21<span style="color:#008080">=</span>Eleve<span style="color:#008080">(</span>21<span style="color:#008080">,</span><span style="color:#a31515">&quot;nom2&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;prenom2&quot;</span><span style="color:#008080">,</span>classe1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        eleve32<span style="color:#008080">=</span>Eleve<span style="color:#008080">(</span>32<span style="color:#008080">,</span><span style="color:#a31515">&quot;nom3&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;prenom3&quot;</span><span style="color:#008080">,</span>classe2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        eleve42<span style="color:#008080">=</span>Eleve<span style="color:#008080">(</span>42<span style="color:#008080">,</span><span style="color:#a31515">&quot;nom4&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;prenom4&quot;</span><span style="color:#008080">,</span>classe2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>eleves<span style="color:#008080">=[</span>eleve11<span style="color:#008080">,</span>eleve21<span style="color:#008080">,</span>eleve32<span style="color:#008080">,</span>eleve42<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # las notas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        note1<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>1<span style="color:#008080">,</span>10<span style="color:#008080">,</span>eleve11<span style="color:#008080">,</span>matiere1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        note2<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>2<span style="color:#008080">,</span>12<span style="color:#008080">,</span>eleve21<span style="color:#008080">,</span>matiere1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        note3<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>3<span style="color:#008080">,</span>14<span style="color:#008080">,</span>eleve32<span style="color:#008080">,</span>matiere1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        note4<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>4<span style="color:#008080">,</span>16<span style="color:#008080">,</span>eleve42<span style="color:#008080">,</span>matiere1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        note5<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>5<span style="color:#008080">,</span>6<span style="color:#008080">,</span>eleve11<span style="color:#008080">,</span>matiere2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        note6<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>6<span style="color:#008080">,</span>8<span style="color:#008080">,</span>eleve21<span style="color:#008080">,</span>matiere2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        note7<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>7<span style="color:#008080">,</span>10<span style="color:#008080">,</span>eleve32<span style="color:#008080">,</span>matiere2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        note8<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>8<span style="color:#008080">,</span>12<span style="color:#008080">,</span>eleve42<span style="color:#008080">,</span>matiere2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>notes<span style="color:#008080">=[</span>note1<span style="color:#008080">,</span>note2<span style="color:#008080">,</span>note3<span style="color:#008080">,</span>note4<span style="color:#008080">,</span>note5<span style="color:#008080">,</span>note6<span style="color:#008080">,</span>note7<span style="color:#008080">,</span>note8<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">#-----------</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # interfaz</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">#-----------</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # lista de clases</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getClasses<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>classes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # lista de asignaturas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getMatieres<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>matieres</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # lista de alumnos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getEleves<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>eleves</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # lista de notas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getNotes<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>notes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+  <li>línea 4: se importa el módulo que contiene las entidades manipuladas por la capa [dao];
+  </li>
+  <li>línea 8: el constructor no tiene parámetros. Crea de forma fija cuatro listas:
+    <ul>
+      <li>líneas 10-12: la lista de clases;
+      </li>
+      <li>líneas 14-16: la lista de asignaturas;
+      </li>
+      <li>líneas 18-22: la lista de alumnos;
+      </li>
+      <li>líneas 24-32: la lista de notas.
+      </li>
+    </ul>
+  </li>
+  <li>líneas 39-52: los cuatro métodos de la interfaz de la capa [dao] se limitan a devolver una referencia a las cuatro listas creadas por el constructor.
+  </li>
+</ul>
+
+<p>Un programa de prueba podría ser el siguiente:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># importación del módulo de entidades y de la capa [dao]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> entites <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> dao <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># instanciación de capa [dao]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dao<span style="color:#008080">=</span>Dao<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># lista de clases</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">for</span> classe <span style="color:#0000ff">in</span> dao<span style="color:#0000ff">.</span>getClasses<span style="color:#008080">():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> classe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># lista de clases</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">for</span> matiere <span style="color:#0000ff">in</span> dao<span style="color:#0000ff">.</span>getMatieres<span style="color:#008080">():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> matiere</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># lista de clases</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">for</span> eleve <span style="color:#0000ff">in</span> dao<span style="color:#0000ff">.</span>getEleves<span style="color:#008080">():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> eleve</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># lista de clases</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">for</span> note <span style="color:#0000ff">in</span> dao<span style="color:#0000ff">.</span>getNotes<span style="color:#008080">():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> note</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p>Los comentarios se explican por sí mismos. Las líneas 11-24 utilizan la interfaz de la capa [dao]. Aquí no hay suposiciones sobre la implementación real de la capa. En la línea 8, se instancia la capa [dao]. Aquí se hacen suposiciones: nombre de la clase y tipo de constructor. Existen soluciones que permiten evitar esta dependencia.</p>
+<p>Los resultados de la ejecución de este script son los siguientes:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>Classe[1,classe1]
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>Classe[2,classe2]
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>Matiere[1,matiere1,1]
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>Matiere[2,matiere2,2]
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>Eleve[11,prenom1,nom1,Classe[1,classe1]]
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>Eleve[21,prenom2,nom2,Classe[1,classe1]]
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>Eleve[32,prenom3,nom3,Classe[2,classe2]]
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>Eleve[42,prenom4,nom4,Classe[2,classe2]]
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>Note[1,10,Eleve[11,prenom1,nom1,Classe[1,classe1]],Matiere[1,matiere1,1]]
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>Note[2,12,Eleve[21,prenom2,nom2,Classe[1,classe1]],Matiere[1,matiere1,1]]
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a>Note[3,14,Eleve[32,prenom3,nom3,Classe[2,classe2]],Matiere[1,matiere1,1]]
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a>Note[4,16,Eleve[42,prenom4,nom4,Classe[2,classe2]],Matiere[1,matiere1,1]]
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a>Note[5,6,Eleve[11,prenom1,nom1,Classe[1,classe1]],Matiere[2,matiere2,2]]
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a>Note[6,8,Eleve[21,prenom2,nom2,Classe[1,classe1]],Matiere[2,matiere2,2]]
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a>Note[7,10,Eleve[32,prenom3,nom3,Classe[2,classe2]],Matiere[2,matiere2,2]]
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a>Note[8,12,Eleve[42,prenom4,nom4,Classe[2,classe2]],Matiere[2,matiere2,2]]
+</code></pre></div></td></tr></table></div>
+<p><span id="refheading409021886864318" name="refheading409021886864318" class="odt-bookmark-anchor"></span></p>
+<h2 id="74-la-capa-metier">7.4. <span style="color: #4f81bd">La capa [métier]</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005A200000117ADD7AFF9.png" width="680" height="132" style="display:inline-block; margin:4px;width:17.997cm;height:3.482cm;" class="odt-zoomable" data-zoom-src="images/10000000000005A200000117ADD7AFF9.png" /></td></tr></table>
+
+<p>La capa [métier] implementa la siguiente interfaz:</p>
+<ul>
+  <li><i>getClasses </i>muestra la lista de clases del instituto;
+  </li>
+  <li><i>getMatieres </i>muestra la lista de asignaturas;
+  </li>
+  <li><i>getEleves </i>muestra la lista de alumnos;
+  </li>
+  <li><i>getNotes </i>muestra la lista de notas;
+  </li>
+  <li><i>getStatsForEleve </i>muestra las notas del alumno n.º <i>idEleve, </i>así como información sobre ellas: <i>nota media ponderada</i>, <i>nota más baja </i>y <i>nota más alta</i>. 
+  </li>
+</ul>
+
+<p>La capa [présentation] solo utilizará estos métodos. No necesita saber cómo se implementan.</p>
+<p>El método <em>getStatsForEleve</em> devuelve un objeto de tipo [StatsForEleve] como sigue:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> StatsForEleve<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # constructor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span> eleve<span style="color:#008080">,</span> notes<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se guardan los parámetros</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>eleve<span style="color:#008080">=</span>eleve</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>notes<span style="color:#008080">=</span>notes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se detiene si no hay notas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> len<span style="color:#008080">(</span>notes<span style="color:#008080">)==</span>0<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # análisis de las calificaciones</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        sommePonderee<span style="color:#008080">=</span>0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        sommeCoeff<span style="color:#008080">=</span>0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>max<span style="color:#008080">=-</span>1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>min<span style="color:#008080">=</span>21</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">for</span> note <span style="color:#0000ff">in</span> notes<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            valeur<span style="color:#008080">=</span>note<span style="color:#0000ff">.</span>valeur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            coeff<span style="color:#008080">=</span>note<span style="color:#0000ff">.</span>matiere<span style="color:#0000ff">.</span>coefficient</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            sommeCoeff<span style="color:#008080">+=</span>coeff</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            sommePonderee<span style="color:#008080">+=</span>valeur<span style="color:#008080">*</span>coeff</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">if</span> valeur<span style="color:#008080">&lt;</span>self<span style="color:#0000ff">.</span>min<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                self<span style="color:#0000ff">.</span>min<span style="color:#008080">=</span>valeur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">if</span> valeur<span style="color:#008080">&gt;</span>self<span style="color:#0000ff">.</span>max<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                self<span style="color:#0000ff">.</span>max<span style="color:#008080">=</span>valeur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # cálculo de la nota media del alumno</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>moyennePonderee<span style="color:#008080">=</span>float<span style="color:#008080">(</span>sommePonderee<span style="color:#008080">)/</span>sommeCoeff</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # toString</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __str__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # caso del alumno sin notas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> len<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>notes<span style="color:#008080">)==</span>0<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Eleve={0}, notes=[]&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>eleve<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # caso del alumno con notas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        str<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">for</span> note <span style="color:#0000ff">in</span> self<span style="color:#0000ff">.</span>notes<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            str<span style="color:#008080">+=</span><span style="color:#a31515">&quot;{0} &quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>note<span style="color:#0000ff">.</span>valeur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Eleve={0}, notes=[{1}], max={2}, min={3}, moyenne={4}&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>eleve<span style="color:#008080">,</span> str<span style="color:#008080">,</span> self<span style="color:#0000ff">.</span>max<span style="color:#008080">,</span> self<span style="color:#0000ff">.</span>min<span style="color:#008080">,</span> self<span style="color:#0000ff">.</span>moyennePonderee<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+  <li>línea 3: el constructor recibe dos parámetros: 
+    <ul>
+      <li>una referencia al alumno de tipo [Eleve] para el que se calculan los indicadores;
+      </li>
+      <li>una referencia a sus notas, una lista de objetos [Note].
+      </li>
+    </ul>
+  </li>
+  <li>líneas 8-9: si la lista de notas está vacía, no se sigue adelante.
+  </li>
+  <li>De lo contrario, en las líneas 11-25, se calculan los siguientes indicadores:
+    <ul>
+      <li><i>self.moyennePonderee</i>: la media del alumno ponderada por los coeficientes de las asignaturas;
+      </li>
+      <li><i>self.min</i>: la nota más baja del alumno;
+      </li>
+      <li><i>self.max</i>: su nota más alta.
+      </li>
+    </ul>
+  </li>
+  <li>línea 28: el método para mostrar la clase en el formato indicado en la línea 36.
+  </li>
+</ul>
+
+<p>Un script de prueba de esta clase podría ser el siguiente:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># importación de los módulos de las entidades, de la capa [dao] y de la capa [metier]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> entites <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> dao <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> metier <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># una clase</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">classe1<span style="color:#008080">=</span>Classe<span style="color:#008080">(</span>1<span style="color:#008080">,</span><span style="color:#a31515">&quot;6e A&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># un alumno en esta clase</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">paul_durand<span style="color:#008080">=</span>Eleve<span style="color:#008080">(</span>1<span style="color:#008080">,</span><span style="color:#a31515">&quot;durand&quot;</span><span style="color:#008080">,</span><span style="color:#a31515">&quot;paul&quot;</span><span style="color:#008080">,</span>classe1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># tres asignaturas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">maths<span style="color:#008080">=</span>Matiere<span style="color:#008080">(</span>1<span style="color:#008080">,</span><span style="color:#a31515">&quot;maths&quot;</span><span style="color:#008080">,</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">francais<span style="color:#008080">=</span>Matiere<span style="color:#008080">(</span>2<span style="color:#008080">,</span><span style="color:#a31515">&quot;francais&quot;</span><span style="color:#008080">,</span>2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">anglais<span style="color:#008080">=</span>Matiere<span style="color:#008080">(</span>3<span style="color:#008080">,</span><span style="color:#a31515">&quot;anglais&quot;</span><span style="color:#008080">,</span>3<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># las notas en estas asignaturas del alumno</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">note_maths<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>1<span style="color:#008080">,</span>10<span style="color:#008080">,</span>paul_durand<span style="color:#008080">,</span>maths<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">note_francais<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>2<span style="color:#008080">,</span>12<span style="color:#008080">,</span>paul_durand<span style="color:#008080">,</span>francais<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">note_anglais<span style="color:#008080">=</span>Note<span style="color:#008080">(</span>3<span style="color:#008080">,</span>14<span style="color:#008080">,</span>paul_durand<span style="color:#008080">,</span>anglais<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># se muestran los indicadores</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> StatsForEleve<span style="color:#008080">(</span>paul_durand<span style="color:#008080">,[</span>note_maths<span style="color:#008080">,</span> note_francais<span style="color:#008080">,</span>note_anglais<span style="color:#008080">])</span></span></span>
+</code></pre></div>
+
+<p>Los resultados en pantalla son los siguientes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Eleve=Eleve[1,paul,durand,Classe[1,6e A]], notes=[10 12 14 ], max=14, min=10, moyenne=12.6666666667
+</code></pre></div>
+<p>Volvamos a nuestra arquitectura por capas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005A1000000FBFAA8B3C8.png" width="680" height="118" style="display:inline-block; margin:4px;width:17.997cm;height:3.134cm;" class="odt-zoomable" data-zoom-src="images/10000000000005A1000000FBFAA8B3C8.png" /></td></tr></table>
+
+<p>La clase [Metier] implementa la capa [métier] de la siguiente manera:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Metier<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # constructor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>dao<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se almacena la referencia en la capa [dao]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>dao<span style="color:#008080">=</span>dao</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">#-----------</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # interfaz</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">#-----------</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # los indicadores en las notas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getStatsForEleve<span style="color:#008080">(</span>self<span style="color:#008080">,</span>idEleve<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # Estadísticas del alumno n.º idEleve</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # búsqueda del alumno</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        trouve<span style="color:#008080">=</span>False</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        i<span style="color:#008080">=</span>0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        eleves<span style="color:#008080">=</span>self<span style="color:#0000ff">.</span>getEleves<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">while</span> <span style="color:#0000ff">not</span> trouve <span style="color:#0000ff">and</span> i<span style="color:#008080">&lt;</span>len<span style="color:#008080">(</span>eleves<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            trouve<span style="color:#008080">=</span>eleves<span style="color:#008080">[</span>i<span style="color:#008080">]</span><span style="color:#0000ff">.</span>id<span style="color:#008080">==</span>idEleve</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            i<span style="color:#008080">+=</span>1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # ¿Se ha encontrado?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> <span style="color:#0000ff">not</span> trouve<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">raise</span> RuntimeError<span style="color:#008080">(</span><span style="color:#a31515">&quot;L&#x27;eleve [{0}] n&#x27;existe pas&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>idEleve<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">else</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            eleve<span style="color:#008080">=</span>eleves<span style="color:#008080">[</span>i<span style="color:#008080">-</span>1<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # Lista de todas las notas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        notes<span style="color:#008080">=[]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">for</span> note <span style="color:#0000ff">in</span> self<span style="color:#0000ff">.</span>getNotes<span style="color:#008080">():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            # se añaden a «notas» todas las notas del alumno</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">if</span> note<span style="color:#0000ff">.</span>eleve<span style="color:#0000ff">.</span>id<span style="color:#008080">==</span>idEleve<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                notes<span style="color:#0000ff">.</span>append<span style="color:#008080">(</span>note<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # se muestra el resultado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> StatsForEleve<span style="color:#008080">(</span>eleve<span style="color:#008080">,</span>notes<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # la lista de clases</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getClasses<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>dao<span style="color:#0000ff">.</span>getClasses<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # la lista de asignaturas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getMatieres<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>dao<span style="color:#0000ff">.</span>getMatieres<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # la lista de alumnos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getEleves<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>dao<span style="color:#0000ff">.</span>getEleves<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # la lista de notas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getNotes<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>dao<span style="color:#0000ff">.</span>getNotes<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+  <li>líneas 3-5: el constructor recibe una referencia a la capa [dao]. La capa [métier] debe tener esta referencia. Aquí se le proporciona a través de su constructor. Se podrían imaginar otras soluciones. En una arquitectura por capas representada horizontalmente, cada capa debe tener una referencia a la capa que se encuentra a su derecha;
+  </li>
+  <li>líneas 36-49: los métodos <i>getClasses</i>, <i>getMatieres</i>, <i>getEleves </i>y <i>getNotes </i>se limitan a delegar la llamada a los métodos del mismo nombre de la capa [dao];
+  </li>
+  <li>línea 12: el método <i>getStatsForEleve </i>recibe como parámetro el número de matrícula del alumno para el que se deben generar los indicadores.
+  </li>
+  <li>línea 17: se buscará al alumno en la lista de todos los alumnos;
+  </li>
+  <li>líneas 18-20: el bucle de búsqueda;
+  </li>
+  <li>línea 23: si no se ha encontrado al alumno, se lanza una excepción;
+  </li>
+  <li>si no, línea 25, se almacena el alumno encontrado;
+  </li>
+  <li>líneas 28-31: se buscan, entre todas las notas del colegio, aquellas que pertenecen al alumno memorizado;
+  </li>
+  <li>una vez encontradas, se puede construir el objeto <i>StatsForEleve </i>solicitado.
+  </li>
+</ul>
+
+<p><span id="refheading409041886864318" name="refheading409041886864318" class="odt-bookmark-anchor"></span></p>
+<h2 id="75-la-capa-console">7.5. <span style="color: #4f81bd">La capa [console]</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000059F000000FC9E7B0F1A.png" width="680" height="119" style="display:inline-block; margin:4px;width:17.997cm;height:3.15cm;" class="odt-zoomable" data-zoom-src="images/100000000000059F000000FC9E7B0F1A.png" /></td></tr></table>
+
+<p>La capa [console] se implementa mediante el siguiente script:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># importación del módulo de entidades, del módulo [dao], del módulo [metier]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> entites <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> dao <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> metier <span style="color:#0000ff">import</span> <span style="color:#008080">*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ----------- capa [console]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># instanciación de la capa [metier]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">metier<span style="color:#008080">=</span>Metier<span style="color:#008080">(</span>Dao<span style="color:#008080">())</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># solicitud/respuesta</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fini<span style="color:#008080">=</span>False</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">while</span> <span style="color:#0000ff">not</span> fini<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # pregunta</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;numero de l&#x27;eleve (&gt;=1 et * pour arreter) : &quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # respuesta</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    reponse<span style="color:#008080">=</span>raw_input<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # ¿Terminado?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> reponse<span style="color:#0000ff">.</span>strip<span style="color:#008080">()==</span><span style="color:#a31515">&quot;*&quot;</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">break</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # ¿Es correcta la entrada?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ok<span style="color:#008080">=</span>False</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        idEleve<span style="color:#008080">=</span>int<span style="color:#008080">(</span>reponse<span style="color:#008080">,</span>10<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ok<span style="color:#008080">=</span>idEleve<span style="color:#008080">&gt;=</span>1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">pass</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # ¿Datos correctos?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> <span style="color:#0000ff">not</span> ok<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Saisie incorrecte. Recommencez...&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">continue</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # cálculo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> metier<span style="color:#0000ff">.</span>getStatsForEleve<span style="color:#008080">(</span>idEleve<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> RuntimeError<span style="color:#008080">,</span>erreur<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;L&#x27;erreur suivante s&#x27;est produite : {0}&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>erreur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+  <li>línea 10: instanciación simultánea de las capas [dao] y [métier]. Esta es la única dependencia de nuestro código con respecto a la implementación de estas capas;
+  </li>
+  <li>línea 34: se utiliza la interfaz de la capa [métier];
+  </li>
+  <li>línea 19: el método <i>strip </i>elimina los espacios al principio y al final de la cadena;
+  </li>
+  <li>línea 20: <i>break </i>permite salir de un bucle;
+  </li>
+  <li>línea 24: se intenta convertir la cadena introducida en un entero decimal;
+  </li>
+  <li>línea 29: <i>ok </i>es verdadero solo si se ha pasado por la línea 25;
+  </li>
+  <li>línea 31: <i>continue </i>permite volver a entrar en el bucle en medio del mismo;
+  </li>
+  <li>línea 34: cálculo de los indicadores;
+  </li>
+  <li>línea 35: se intercepta la excepción <i>RuntimeError </i>que puede salir de la capa [métier].
+  </li>
+</ul>
+
+<p>He aquí un ejemplo de ejecución:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>numero de l&#39;eleve (&gt;=1 et * pour arreter) :
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>xx
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>Saisie incorrecte. Recommencez...
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>numero de l&#39;eleve (&gt;=1 et * pour arreter) :
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>-4
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>Saisie incorrecte. Recommencez...
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>numero de l&#39;eleve (&gt;=1 et * pour arreter) :
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>11
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a>Eleve=Eleve[11,prenom1,nom1,Classe[1,classe1]], notes=[10 6 ], max=10, min=6, mo
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a>yenne=7.33333333333
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a>numero de l&#39;eleve (&gt;=1 et * pour arreter) :
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a>111
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a>L&#39;erreur suivante s&#39;est produite : L&#39;eleve [111] n&#39;existe pas
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a>numero de l&#39;eleve (&gt;=1 et * pour arreter) :
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a>*
+</code></pre></div></td></tr></table></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Este tutorial, escrito por <strong>Serge Tahé</strong>, se pone a disposición del público bajo los términos de la
+<em>Licencia Creative Commons Reconocimiento – No comercial –
+CompartirIgual 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
